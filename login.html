@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | NEXORA MATHVERSE</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #dff3ff, #eee6ff, #fceafa);
+            padding: 20px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 400px;
+            padding: 35px;
+            background: white;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(120, 140, 190, 0.2);
+        }
+
+        h1 {
+            color: #8b83c9;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #8992aa;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            border: 1px solid #dce3f5;
+            border-radius: 12px;
+            font-size: 15px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(100deg, #91b8ed, #b5a5e9);
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 20px;
+            color: #8b83c9;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="login-card">
+        <h1>Admin Login</h1>
+
+        <p class="subtitle">
+            NEXORA MATHVERSE
+        </p>
+
+        <form>
+            <input
+                type="email"
+                placeholder="Email Admin"
+                required
+            >
+
+            <input
+                type="password"
+                placeholder="Password"
+                required
+            >
+
+            <button type="submit">
+                Login
+            </button>
+        </form>
+
+        <a href="../beranda.html" class="back-link">
+            Kembali ke Beranda
+        </a>
+    </div>
+
+</body>
+</html>

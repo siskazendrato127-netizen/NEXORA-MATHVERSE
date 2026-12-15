@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kelompok 4 - Logika Matematika | NEXORA MATHVERSE</title>
+
+<!-- MATHJAX -->
+<script>
+window.MathJax = {
+    tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+    }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f5f5ff;
+    color: #343653;
+    line-height: 1.8;
+}
+
+/* HEADER */
+
+.hero {
+    background: linear-gradient(135deg, #dce9ff, #eadfff, #fce5f1);
+    padding: 55px 20px;
+    text-align: center;
+    border-radius: 0 0 35px 35px;
+}
+
+.hero h1 {
+    color: #6478bd;
+    font-size: 35px;
+    margin: 0 0 10px;
+}
+
+.hero p {
+    color: #646987;
+    margin: 5px;
+}
+
+/* NAVIGASI */
+
+.nav-wrapper {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(245,245,255,0.96);
+    padding: 12px 8px;
+    box-shadow: 0 3px 12px #deddf0;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.nav-menu {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    min-width: max-content;
+}
+
+.nav-menu a {
+    display: inline-block;
+    text-decoration: none;
+    color: #6578b9;
+    background: white;
+    border: 1px solid #dfe3ff;
+    padding: 8px 15px;
+    border-radius: 22px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-menu a:hover {
+    background: #8498dc;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* KONTEN */
+
+.container {
+    max-width: 1050px;
+    margin: 30px auto;
+    padding: 0 18px;
+}
+
+.content-card {
+    background: white;
+    padding: 28px;
+    margin-bottom: 24px;
+    border-radius: 22px;
+    border: 1px solid #e1e5ff;
+    box-shadow: 0 5px 18px #deddf0;
+    scroll-margin-top: 90px;
+}
+
+h2 {
+    color: #7189d8;
+    border-bottom: 2px solid #e6e9ff;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+h3 {
+    color: #8b78c5;
+    margin-top: 25px;
+}
+
+.highlight {
+    background: #f0f3ff;
+    border-left: 5px solid #879be5;
+    padding: 15px 18px;
+    border-radius: 12px;
+    margin: 15px 0;
+}
+
+.example {
+    background: #fff5fa;
+    border-left: 5px solid #e8a9cb;
+    padding: 15px 18px;
+    border-radius: 12px;
+    margin: 15px 0;
+}
+
+.formula {
+    background: #f3efff;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    margin: 15px 0;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    text-align: center;
+    background: white;
+}
+
+th {
+    background: #e7eaff;
+    color: #596cae;
+}
+
+th, td {
+    border: 1px solid #dfe2f5;
+    padding: 11px;
+}
+
+tr:nth-child(even) {
+    background: #fafaff;
+}
+
+/* KUIS */
+
+.quiz-intro {
+    background: #f0f3ff;
+    padding: 18px;
+    border-radius: 15px;
+    margin-bottom: 20px;
+}
+
+.quiz-progress {
+    background: #e7eaff;
+    height: 12px;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+#progress-bar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #8498dc, #c49bdc);
+    transition: 0.4s;
+}
+
+.quiz-question {
+    background: #faf9ff;
+    border: 1px solid #e5e4fa;
+    padding: 20px;
+    margin: 18px 0;
+    border-radius: 16px;
+}
+
+.question-number {
+    color: #8b78c5;
+    font-weight: bold;
+}
+
+.question-text {
+    font-weight: 600;
+    margin: 8px 0 15px;
+}
+
+.option-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: white;
+    color: #454864;
+    border: 1px solid #dfe2f5;
+    border-radius: 11px;
+    padding: 12px 15px;
+    margin: 9px 0;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.option-btn:hover:not(:disabled) {
+    background: #edf0ff;
+    border-color: #8498dc;
+}
+
+.option-btn:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.option-btn.correct {
+    background: #e4f7eb;
+    border: 2px solid #65b98a;
+    color: #286a45;
+}
+
+.option-btn.wrong {
+    background: #fff0f0;
+    border: 2px solid #e58b91;
+    color: #a33e49;
+}
+
+.feedback {
+    display: none;
+    padding: 15px;
+    margin-top: 13px;
+    border-radius: 12px;
+}
+
+.feedback.correct-feedback {
+    display: block;
+    background: #eaf8ef;
+    color: #286a45;
+}
+
+.feedback.wrong-feedback {
+    display: block;
+    background: #fff0f0;
+    color: #a33e49;
+}
+
+.quiz-result {
+    display: none;
+    background: linear-gradient(135deg, #e6ecff, #f5eaff);
+    padding: 25px;
+    border-radius: 20px;
+    text-align: center;
+    margin-top: 25px;
+}
+
+.quiz-result h3 {
+    margin-top: 0;
+    font-size: 25px;
+}
+
+.retry-btn {
+    background: #8498dc;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+/* RUMUS */
+
+#rumus-dinamis {
+    scroll-margin-top: 90px;
+}
+
+/* DASHBOARD */
+
+.back-dashboard {
+    display: block;
+    width: fit-content;
+    margin: 35px auto 15px;
+    padding: 13px 25px;
+    background: linear-gradient(135deg, #8498dc, #a895d8);
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    box-shadow: 0 5px 14px #d5d3ee;
+    transition: 0.3s;
+}
+
+.back-dashboard:hover {
+    transform: translateY(-3px);
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #8588a5;
+}
+
+@media(max-width:600px) {
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    .content-card {
+        padding: 19px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th, td {
+        padding: 7px;
+    }
+
+    .nav-menu {
+        justify-content: flex-start;
+    }
+}
+</style>
+</head>
+
+<body data-kelompok="Kelompok 4">
+
+<!-- HEADER -->
+
+<header class="hero">
+    <h1>🧠 LOGIKA MATEMATIKA</h1>
+    <p>Kelompok 4 - NEXORA MATHVERSE</p>
+    <p>Memahami penalaran, pernyataan, dan pembuktian matematika.</p>
+</header>
+
+<!-- NAVIGASI MATERI -->
+
+<div class="nav-wrapper">
+    <nav class="nav-menu">
+        <a href="#pengertian">Pengertian</a>
+        <a href="#pernyataan">Pernyataan</a>
+        <a href="#negasi">Negasi</a>
+        <a href="#konjungsi">Konjungsi</a>
+        <a href="#disjungsi">Disjungsi</a>
+        <a href="#implikasi">Implikasi</a>
+        <a href="#biimplikasi">Biimplikasi</a>
+        <a href="#tabel">Tabel Kebenaran</a>
+        <a href="#invers">Invers & Konvers</a>
+        <a href="#negasi-majemuk">Negasi Majemuk</a>
+        <a href="#kuantor">Kuantor</a>
+        <a href="#tautologi">Tautologi</a>
+        <a href="#kontradiksi">Kontradiksi</a>
+        <a href="#kontingensi">Kontingensi</a>
+        <a href="#aljabar">Aljabar Proposisi</a>
+        <a href="#argumen">Argumen</a>
+        <a href="#validitas">Keabsahan Argumen</a>
+        <a href="#pembuktian">Pembuktian</a>
+        <a href="#contoh-soal">Contoh Soal</a>
+        <a href="#kuis">Kuis 15 Soal</a>
+        <a href="#rangkuman">Rangkuman</a>
+    </nav>
+</div>
+
+<main class="container">
+
+<!-- 1. PENDAHULUAN -->
+
+<section class="content-card" id="pengertian">
+<h2>1. Pengertian Logika Matematika</h2>
+
+<p>
+Logika matematika merupakan cabang ilmu matematika yang mempelajari
+prinsip-prinsip penalaran yang benar serta cara menarik kesimpulan
+yang sahih.
+</p>
+
+<p>
+Logika digunakan untuk menilai apakah suatu pemikiran, pernyataan,
+atau kesimpulan dapat diterima berdasarkan aturan penalaran.
+</p>
+
+<div class="highlight">
+<b>Tujuan pembelajaran:</b>
+<ul>
+<li>Membedakan pernyataan dan bukan pernyataan.</li>
+<li>Memahami kalimat terbuka dan tertutup.</li>
+<li>Menentukan negasi suatu pernyataan.</li>
+<li>Memahami pernyataan majemuk.</li>
+<li>Membuat tabel kebenaran.</li>
+<li>Memahami kuantor.</li>
+<li>Mengidentifikasi tautologi dan kontradiksi.</li>
+<li>Memahami hukum aljabar proposisi.</li>
+<li>Menguji keabsahan argumen.</li>
+<li>Melakukan pembuktian secara logis.</li>
+</ul>
+</div>
+</section>
+
+<!-- 2. PERNYATAAN -->
+
+<section class="content-card" id="pernyataan">
+<h2>2. Kalimat dan Pernyataan</h2>
+
+<h3>A. Kalimat deklaratif</h3>
+<p>
+Kalimat deklaratif adalah kalimat yang mempunyai nilai kebenaran,
+yaitu benar atau salah.
+</p>
+
+<div class="example">
+<b>Contoh:</b>
+<ol>
+<li>Jakarta adalah ibu kota Indonesia. (Benar)</li>
+<li>7 adalah bilangan prima. (Benar)</li>
+<li>12 kurang dari 8. (Salah)</li>
+</ol>
+</div>
+
+<h3>B. Kalimat nondeklaratif</h3>
+<p>
+Kalimat nondeklaratif adalah kalimat yang tidak dapat ditentukan
+nilai kebenarannya.
+</p>
+
+<div class="example">
+<ul>
+<li>Apakah kamu sudah belajar?</li>
+<li>Tutuplah pintu itu!</li>
+<li>Alangkah indahnya pemandangan ini!</li>
+</ul>
+</div>
+
+<h3>C. Pernyataan</h3>
+<p>
+Pernyataan adalah kalimat yang mempunyai nilai kebenaran benar (B)
+atau salah (S), tetapi tidak keduanya sekaligus.
+</p>
+
+<p>
+Pernyataan biasanya dilambangkan dengan huruf kecil seperti p, q, dan r.
+</p>
+
+<h3>D. Kalimat terbuka</h3>
+<p>
+Kalimat terbuka adalah kalimat yang mengandung variabel dan nilai
+kebenarannya belum dapat ditentukan sebelum variabel tersebut
+diganti dengan suatu bilangan.
+</p>
+
+<div class="example">
+<b>Contoh:</b>
+<p>$x+5=12$</p>
+<p>Jika $x=7$, maka pernyataan tersebut benar.</p>
+<p>Jika $x=3$, maka pernyataan tersebut salah.</p>
+</div>
+
+<h3>E. Kalimat tertutup</h3>
+<p>
+Kalimat tertutup adalah kalimat yang sudah mempunyai nilai
+kebenaran yang pasti.
+</p>
+
+<div class="example">
+<ul>
+<li>$5+5=10$ (Benar)</li>
+<li>$8-3=10$ (Salah)</li>
+</ul>
+</div>
+</section>
+
+<!-- 3. NEGASI -->
+
+<section class="content-card" id="negasi">
+<h2>3. Negasi atau Ingkaran</h2>
+
+<p>
+Negasi adalah pernyataan yang mengingkari atau menyangkal
+suatu pernyataan. Negasi dilambangkan dengan $\sim p$ atau $\neg p$.
+</p>
+
+<div class="example">
+<b>Contoh:</b>
+<p>$p$: Hari ini hujan.</p>
+<p>$\sim p$: Hari ini tidak hujan.</p>
+</div>
+
+<table>
+<tr><th>p</th><th>~p</th></tr>
+<tr><td>B</td><td>S</td></tr>
+<tr><td>S</td><td>B</td></tr>
+</table>
+
+<div class="highlight">
+Jika suatu pernyataan benar, negasinya salah.
+Jika suatu pernyataan salah, negasinya benar.
+</div>
+</section>
+
+<!-- 4. KONJUNGSI -->
+
+<section class="content-card" id="konjungsi">
+<h2>4. Konjungsi</h2>
+
+<p>
+Konjungsi adalah pernyataan majemuk yang menggunakan kata penghubung
+"dan". Konjungsi dilambangkan dengan $\land$.
+</p>
+
+<div class="example">
+Misalkan:
+<p>$p$: 5 adalah bilangan ganjil.</p>
+<p>$q$: 5 adalah bilangan prima.</p>
+<p>$p \land q$: 5 adalah bilangan ganjil dan prima.</p>
+</div>
+
+<p>
+Konjungsi bernilai benar hanya jika kedua pernyataannya benar.
+</p>
+
+<table>
+<tr><th>p</th><th>q</th><th>p ∧ q</th></tr>
+<tr><td>B</td><td>B</td><td>B</td></tr>
+<tr><td>B</td><td>S</td><td>S</td></tr>
+<tr><td>S</td><td>B</td><td>S</td></tr>
+<tr><td>S</td><td>S</td><td>S</td></tr>
+</table>
+</section>
+
+<!-- 5. DISJUNGSI -->
+
+<section class="content-card" id="disjungsi">
+<h2>5. Disjungsi</h2>
+
+<p>
+Disjungsi adalah pernyataan majemuk yang menggunakan kata penghubung
+"atau". Lambangnya adalah $\lor$.
+</p>
+
+<p>
+Disjungsi inklusif bernilai benar jika paling sedikit satu
+pernyataan benar.
+</p>
+
+<div class="example">
+<p>$p$: 4 adalah bilangan genap.</p>
+<p>$q$: 4 adalah bilangan prima.</p>
+<p>$p \lor q$: 4 adalah bilangan genap atau prima.</p>
+</div>
+
+<table>
+<tr><th>p</th><th>q</th><th>p ∨ q</th></tr>
+<tr><td>B</td><td>B</td><td>B</td></tr>
+<tr><td>B</td><td>S</td><td>B</td></tr>
+<tr><td>S</td><td>B</td><td>B</td></tr>
+<tr><td>S</td><td>S</td><td>S</td></tr>
+</table>
+
+<h3>Disjungsi eksklusif</h3>
+<p>
+Disjungsi eksklusif bernilai benar jika tepat satu pernyataan benar.
+</p>
+
+<div class="formula">$p \oplus q$</div>
+
+<table>
+<tr><th>p</th><th>q</th><th>p ⊕ q</th></tr>
+<tr><td>B</td><td>B</td><td>S</td></tr>
+<tr><td>B</td><td>S</td><td>B</td></tr>
+<tr><td>S</td><td>B</td><td>B</td></tr>
+<tr><td>S</td><td>S</td><td>S</td></tr>
+</table>
+</section>
+
+<!-- 6. IMPLIKASI -->
+
+<section class="content-card" id="implikasi">
+<h2>6. Implikasi</h2>
+
+<p>
+Implikasi adalah pernyataan majemuk berbentuk "jika p maka q".
+Lambangnya adalah $\Rightarrow$ atau $\to$.
+</p>
+
+<div class="example">
+<p>$p$: Saya belajar.</p>
+<p>$q$: Saya memahami materi.</p>
+<p>
+$p \Rightarrow q$: Jika saya belajar, maka saya memahami materi.
+</p>
+</div>
+
+<p>
+Implikasi hanya bernilai salah ketika p benar dan q salah.
+</p>
+
+<table>
+<tr><th>p</th><th>q</th><th>p ⇒ q</th></tr>
+<tr><td>B</td><td>B</td><td>B</td></tr>
+<tr><td>B</td><td>S</td><td>S</td></tr>
+<tr><td>S</td><td>B</td><td>B</td></tr>
+<tr><td>S</td><td>S</td><td>B</td></tr>
+</table>
+</section>
+
+<!-- 7. BIIMPLIKASI -->
+
+<section class="content-card" id="biimplikasi">
+<h2>7. Biimplikasi</h2>
+
+<p>
+Biimplikasi adalah pernyataan majemuk yang menggunakan kata
+"jika dan hanya jika". Lambangnya adalah $\Leftrightarrow$.
+</p>
+
+<div class="example">
+<p>$p$: Suatu bilangan habis dibagi 2.</p>
+<p>$q$: Bilangan tersebut genap.</p>
+<p>
+$p \Leftrightarrow q$: Suatu bilangan habis dibagi 2 jika
+dan hanya jika bilangan tersebut genap.
+</p>
+</div>
+
+<p>
+Biimplikasi bernilai benar jika kedua pernyataan mempunyai
+nilai kebenaran yang sama.
+</p>
+
+<table>
+<tr><th>p</th><th>q</th><th>p ⇔ q</th></tr>
+<tr><td>B</td><td>B</td><td>B</td></tr>
+<tr><td>B</td><td>S</td><td>S</td></tr>
+<tr><td>S</td><td>B</td><td>S</td></tr>
+<tr><td>S</td><td>S</td><td>B</td></tr>
+</table>
+</section>
+
+<!-- 8. TABEL KEBENARAN -->
+
+<section class="content-card" id="tabel">
+<h2>8. Tabel Kebenaran</h2>
+
+<p>
+Tabel kebenaran adalah tabel yang digunakan untuk menunjukkan
+nilai kebenaran suatu pernyataan majemuk berdasarkan nilai
+kebenaran pernyataan penyusunnya.
+</p>
+
+<table>
+<tr>
+<th>p</th><th>q</th><th>~p</th><th>~q</th>
+<th>p ∧ q</th><th>p ∨ q</th><th>p ⇒ q</th><th>p ⇔ q</th>
+</tr>
+<tr>
+<td>B</td><td>B</td><td>S</td><td>S</td>
+<td>B</td><td>B</td><td>B</td><td>B</td>
+</tr>
+<tr>
+<td>B</td><td>S</td><td>S</td><td>B</td>
+<td>S</td><td>B</td><td>S</td><td>S</td>
+</tr>
+<tr>
+<td>S</td><td>B</td><td>B</td><td>S</td>
+<td>S</td><td>B</td><td>B</td><td>S</td>
+</tr>
+<tr>
+<td>S</td><td>S</td><td>B</td><td>B</td>
+<td>S</td><td>S</td><td>B</td><td>B</td>
+</tr>
+</table>
+
+<div class="highlight">
+<b>Keterangan:</b>
+<ul>
+<li>B = Benar</li>
+<li>S = Salah</li>
+<li>~ = Negasi</li>
+<li>∧ = Konjungsi</li>
+<li>∨ = Disjungsi</li>
+<li>⇒ = Implikasi</li>
+<li>⇔ = Biimplikasi</li>
+</ul>
+</div>
+</section>
+
+<!-- 9. INVERS KONVERS -->
+
+<section class="content-card" id="invers">
+<h2>9. Invers, Konvers, dan Kontraposisi</h2>
+
+<p>
+Dari implikasi $p \Rightarrow q$, dapat dibentuk tiga
+pernyataan lainnya.
+</p>
+
+<table>
+<tr><th>Bentuk</th><th>Rumus</th></tr>
+<tr><td>Implikasi</td><td>$p \Rightarrow q$</td></tr>
+<tr><td>Invers</td><td>$\sim p \Rightarrow \sim q$</td></tr>
+<tr><td>Konvers</td><td>$q \Rightarrow p$</td></tr>
+<tr><td>Kontraposisi</td><td>$\sim q \Rightarrow \sim p$</td></tr>
+</table>
+
+<div class="example">
+<b>Contoh:</b>
+<p>Implikasi: Jika hujan, maka jalan basah.</p>
+<p>Invers: Jika tidak hujan, maka jalan tidak basah.</p>
+<p>Konvers: Jika jalan basah, maka hujan.</p>
+<p>Kontraposisi: Jika jalan tidak basah, maka tidak hujan.</p>
+</div>
+
+<div class="highlight">
+Implikasi ekuivalen dengan kontraposisinya.
+Invers ekuivalen dengan konversnya.
+</div>
+</section>
+
+<!-- 10. NEGASI MAJEMUK -->
+
+<section class="content-card" id="negasi-majemuk">
+<h2>10. Negasi Pernyataan Majemuk</h2>
+
+<p>
+Negasi juga dapat diterapkan pada pernyataan majemuk.
+</p>
+
+<table>
+<tr><th>Pernyataan</th><th>Negasinya</th></tr>
+<tr>
+<td>$\sim(p \land q)$</td>
+<td>$\sim p \lor \sim q$</td>
+</tr>
+<tr>
+<td>$\sim(p \lor q)$</td>
+<td>$\sim p \land \sim q$</td>
+</tr>
+<tr>
+<td>$\sim(p \Rightarrow q)$</td>
+<td>$p \land \sim q$</td>
+</tr>
+<tr>
+<td>$\sim(p \Leftrightarrow q)$</td>
+<td>$(p \land \sim q) \lor (\sim p \land q)$</td>
+</tr>
+</table>
+
+<h3>Hukum De Morgan</h3>
+
+<div class="formula">
+$\sim(p \land q) \equiv \sim p \lor \sim q$
+</div>
+
+<div class="formula">
+$\sim(p \lor q) \equiv \sim p \land \sim q$
+</div>
+
+<div class="example">
+<b>Contoh:</b>
+<p>
+Pernyataan: "5 adalah bilangan ganjil dan bilangan prima."
+</p>
+<p>
+Negasi: "5 bukan bilangan ganjil atau 5 bukan bilangan prima."
+</p>
+</div>
+</section>
+
+<!-- 11. KUANTOR -->
+
+<section class="content-card" id="kuantor">
+<h2>11. Pernyataan Berkuantor</h2>
+
+<p>
+Kuantor merupakan simbol yang menyatakan jumlah atau keberadaan
+objek yang memenuhi suatu pernyataan.
+</p>
+
+<h3>A. Kuantor universal</h3>
+<p>
+Kuantor universal menyatakan bahwa suatu sifat berlaku untuk
+semua objek dalam himpunan tertentu. Lambangnya adalah $\forall$.
+</p>
+
+<div class="example">
+<p>Contoh: Semua bilangan genap habis dibagi 2.</p>
+<div class="formula">
+$\forall x,\; x \text{ genap} \Rightarrow x \text{ habis dibagi 2}$
+</div>
+</div>
+
+<h3>B. Kuantor eksistensial</h3>
+<p>
+Kuantor eksistensial menyatakan bahwa terdapat paling sedikit
+satu objek yang memenuhi suatu sifat. Lambangnya adalah $\exists$.
+</p>
+
+<div class="example">
+<p>Contoh: Ada bilangan bulat yang merupakan bilangan genap.</p>
+<div class="formula">
+$\exists x \in \mathbb{Z},\; x \text{ genap}$
+</div>
+</div>
+
+<h3>C. Negasi kuantor</h3>
+
+<table>
+<tr><th>Pernyataan</th><th>Negasi</th></tr>
+<tr>
+<td>$\forall x,\;P(x)$</td>
+<td>$\exists x,\;\sim P(x)$</td>
+</tr>
+<tr>
+<td>$\exists x,\;P(x)$</td>
+<td>$\forall x,\;\sim P(x)$</td>
+</tr>
+</table>
+
+<div class="example">
+<b>Contoh:</b>
+<p>Pernyataan: Semua mahasiswa hadir.</p>
+<p>Negasi: Ada mahasiswa yang tidak hadir.</p>
+</div>
+</section>
+
+<!-- 12. TAUTOLOGI -->
+
+<section class="content-card" id="tautologi">
+<h2>12. Tautologi</h2>
+
+<p>
+Tautologi adalah pernyataan majemuk yang selalu bernilai benar
+untuk semua kemungkinan nilai kebenaran pernyataan penyusunnya.
+</p>
+
+<div class="formula">$p \lor \sim p$</div>
+
+<table>
+<tr><th>p</th><th>~p</th><th>p ∨ ~p</th></tr>
+<tr><td>B</td><td>S</td><td>B</td></tr>
+<tr><td>S</td><td>B</td><td>B</td></tr>
+</table>
+
+<div class="example">
+<b>Contoh:</b>
+Hari ini hujan atau hari ini tidak hujan.
+Pernyataan tersebut selalu benar dalam logika klasik.
+</div>
+</section>
+
+<!-- 13. KONTRADIKSI -->
+
+<section class="content-card" id="kontradiksi">
+<h2>13. Kontradiksi</h2>
+
+<p>
+Kontradiksi adalah pernyataan majemuk yang selalu bernilai salah
+untuk semua kemungkinan nilai kebenaran.
+</p>
+
+<div class="formula">$p \land \sim p$</div>
+
+<table>
+<tr><th>p</th><th>~p</th><th>p ∧ ~p</th></tr>
+<tr><td>B</td><td>S</td><td>S</td></tr>
+<tr><td>S</td><td>B</td><td>S</td></tr>
+</table>
+
+<div class="example">
+<b>Contoh:</b>
+Hari ini hujan dan hari ini tidak hujan.
+Kedua pernyataan tersebut saling bertentangan.
+</div>
+</section>
+
+<!-- 14. KONTINGENSI -->
+
+<section class="content-card" id="kontingensi">
+<h2>14. Kontingensi</h2>
+
+<p>
+Kontingensi adalah pernyataan majemuk yang nilai kebenarannya
+dapat benar pada beberapa kondisi dan salah pada kondisi lainnya.
+</p>
+
+<div class="formula">$p \land q$</div>
+
+<table>
+<tr><th>p</th><th>q</th><th>p ∧ q</th></tr>
+<tr><td>B</td><td>B</td><td>B</td></tr>
+<tr><td>B</td><td>S</td><td>S</td></tr>
+<tr><td>S</td><td>B</td><td>S</td></tr>
+<tr><td>S</td><td>S</td><td>S</td></tr>
+</table>
+
+<div class="highlight">
+<b>Perbedaan:</b>
+<ul>
+<li>Tautologi: selalu benar.</li>
+<li>Kontradiksi: selalu salah.</li>
+<li>Kontingensi: memiliki nilai benar dan salah.</li>
+</ul>
+</div>
+</section>
+
+<!-- 15. ALJABAR PROPOSISI -->
+
+<section class="content-card" id="aljabar">
+<h2>15. Hukum-Hukum Aljabar Proposisi</h2>
+
+<p>
+Aljabar proposisi merupakan aturan yang digunakan untuk
+menyederhanakan dan membuktikan kesetaraan pernyataan logika.
+</p>
+
+<table>
+<tr><th>Hukum</th><th>Bentuk</th></tr>
+<tr>
+<td>Identitas</td>
+<td>$p \land B \equiv p$<br>$p \lor S \equiv p$</td>
+</tr>
+<tr>
+<td>Dominasi</td>
+<td>$p \lor B \equiv B$<br>$p \land S \equiv S$</td>
+</tr>
+<tr>
+<td>Idempoten</td>
+<td>$p \land p \equiv p$<br>$p \lor p \equiv p$</td>
+</tr>
+<tr>
+<td>Negasi ganda</td>
+<td>$\sim(\sim p) \equiv p$</td>
+</tr>
+<tr>
+<td>Komutatif</td>
+<td>$p \land q \equiv q \land p$</td>
+</tr>
+<tr>
+<td>Asosiatif</td>
+<td>$(p \land q)\land r \equiv p\land(q\land r)$</td>
+</tr>
+<tr>
+<td>Distributif</td>
+<td>$p\land(q\lor r)\equiv(p\land q)\lor(p\land r)$</td>
+</tr>
+<tr>
+<td>De Morgan</td>
+<td>$\sim(p\land q)\equiv\sim p\lor\sim q$</td>
+</tr>
+<tr>
+<td>Absorpsi</td>
+<td>$p\lor(p\land q)\equiv p$</td>
+</tr>
+</table>
+
+<div class="example">
+<b>Contoh penyederhanaan:</b>
+<p>$p \land (p \lor q)$</p>
+<p>$\equiv p$</p>
+<p>
+Berdasarkan hukum absorpsi, bentuk tersebut dapat
+disederhanakan menjadi p.
+</p>
+</div>
+</section>
+
+<!-- 16. ARGUMEN -->
+
+<section class="content-card" id="argumen">
+<h2>16. Argumen dalam Logika Matematika</h2>
+
+<p>
+Argumen adalah rangkaian pernyataan yang terdiri atas satu atau
+lebih premis dan sebuah kesimpulan.
+</p>
+
+<div class="highlight">
+<b>Premis:</b> Pernyataan yang menjadi dasar penalaran.
+<br>
+<b>Kesimpulan:</b> Pernyataan yang diperoleh dari premis-premis tersebut.
+</div>
+
+<h3>A. Modus ponens</h3>
+<div class="formula">
+$p \Rightarrow q$<br>
+$p$<br>
+$\therefore q$
+</div>
+
+<div class="example">
+<p>Premis 1: Jika belajar, maka memahami materi.</p>
+<p>Premis 2: Saya belajar.</p>
+<p>Kesimpulan: Saya memahami materi.</p>
+</div>
+
+<h3>B. Modus tollens</h3>
+<div class="formula">
+$p \Rightarrow q$<br>
+$\sim q$<br>
+$\therefore \sim p$
+</div>
+
+<div class="example">
+<p>Premis 1: Jika lampu menyala, maka ada aliran listrik.</p>
+<p>Premis 2: Tidak ada aliran listrik.</p>
+<p>Kesimpulan: Lampu tidak menyala.</p>
+</div>
+
+<h3>C. Silogisme hipotetik</h3>
+<div class="formula">
+$p \Rightarrow q$<br>
+$q \Rightarrow r$<br>
+$\therefore p \Rightarrow r$
+</div>
+
+<div class="example">
+<p>Jika belajar, maka memahami materi.</p>
+<p>Jika memahami materi, maka dapat mengerjakan soal.</p>
+<p>Kesimpulan: Jika belajar, maka dapat mengerjakan soal.</p>
+</div>
+
+<h3>D. Silogisme disjungtif</h3>
+<div class="formula">
+$p \lor q$<br>
+$\sim p$<br>
+$\therefore q$
+</div>
+
+<div class="example">
+<p>Rina belajar matematika atau bahasa Inggris.</p>
+<p>Rina tidak belajar matematika.</p>
+<p>Kesimpulan: Rina belajar bahasa Inggris.</p>
+</div>
+</section>
+
+<!-- 17. VALIDITAS -->
+
+<section class="content-card" id="validitas">
+<h2>17. Keabsahan Argumen</h2>
+
+<p>
+Argumen dikatakan sahih atau valid apabila kesimpulan mengikuti
+secara logis dari premis-premis yang diberikan.
+</p>
+
+<div class="example">
+<b>Contoh:</b>
+<p>Premis 1: Semua manusia membutuhkan air.</p>
+<p>Premis 2: Andi adalah manusia.</p>
+<p>Kesimpulan: Andi membutuhkan air.</p>
+</div>
+
+<p>
+Untuk menguji keabsahan argumen, kita dapat menggunakan tabel
+kebenaran atau aturan inferensi.
+</p>
+
+<div class="highlight">
+Argumen valid berarti tidak mungkin semua premis benar
+tetapi kesimpulannya salah.
+</div>
+</section>
+
+<!-- 18. PEMBUKTIAN -->
+
+<section class="content-card" id="pembuktian">
+<h2>18. Pembuktian dalam Logika Matematika</h2>
+
+<h3>A. Bukti bersyarat</h3>
+
+<p>
+Bukti bersyarat digunakan untuk membuktikan implikasi
+$p \Rightarrow q$. Caranya adalah menganggap p benar,
+kemudian menunjukkan bahwa q dapat diperoleh.
+</p>
+
+<div class="example">
+<b>Contoh:</b>
+<p>
+Akan dibuktikan bahwa jika suatu bilangan habis dibagi 4,
+maka bilangan tersebut genap.
+</p>
+<p>Misalkan $n=4k$.</p>
+<p>$n=2(2k)$.</p>
+<p>Karena n merupakan kelipatan 2, maka n genap.</p>
+<b>Kesimpulan:</b> Pernyataan terbukti.
+</div>
+
+<h3>B. Bukti tak langsung</h3>
+
+<p>
+Bukti tak langsung dilakukan dengan menganggap bahwa kesimpulan
+yang ingin dibuktikan salah, kemudian menunjukkan bahwa anggapan
+tersebut menimbulkan kontradiksi.
+</p>
+
+<div class="example">
+<b>Contoh:</b>
+<p>Akan dibuktikan bahwa tidak ada bilangan bulat terbesar.</p>
+<p>Misalkan terdapat bilangan bulat terbesar, yaitu n.</p>
+<p>
+Namun, bilangan $n+1$ juga merupakan bilangan bulat
+dan nilainya lebih besar daripada n.
+</p>
+<p>
+Hal ini bertentangan dengan anggapan bahwa n adalah
+bilangan bulat terbesar.
+</p>
+<b>Kesimpulan:</b> Tidak ada bilangan bulat terbesar.
+</div>
+</section>
+
+<!-- 19. CONTOH SOAL -->
+
+<section class="content-card" id="contoh-soal">
+<h2>19. Contoh Soal dan Pembahasan</h2>
+
+<h3>Contoh soal 1</h3>
+<p>
+Diketahui p benar dan q salah. Tentukan nilai kebenaran
+dari $p \land q$.
+</p>
+<div class="example">
+Penyelesaian:
+<p>$p=B$ dan $q=S$.</p>
+<p>Konjungsi hanya benar jika kedua pernyataan benar.</p>
+<p>$p \land q=S$.</p>
+<b>Jawaban: Salah.</b>
+</div>
+
+<h3>Contoh soal 2</h3>
+<p>
+Tentukan negasi dari pernyataan "Semua mahasiswa hadir".
+</p>
+<div class="example">
+<b>Jawaban:</b> Ada mahasiswa yang tidak hadir.
+</div>
+
+<h3>Contoh soal 3</h3>
+<p>
+Tentukan apakah $p \lor \sim p$ merupakan tautologi.
+</p>
+<div class="example">
+<table>
+<tr><th>p</th><th>~p</th><th>p ∨ ~p</th></tr>
+<tr><td>B</td><td>S</td><td>B</td></tr>
+<tr><td>S</td><td>B</td><td>B</td></tr>
+</table>
+<b>Jawaban:</b> Ya, karena semua hasilnya benar.
+</div>
+
+<h3>Contoh soal 4</h3>
+<p>
+Jika $p \Rightarrow q$ benar dan p benar, tentukan kesimpulannya.
+</p>
+<div class="example">
+<b>Jawaban:</b>
+Berdasarkan aturan modus ponens, kesimpulannya adalah q benar.
+</div>
+</section>
+
+<!-- 20. KUIS 15 SOAL -->
+
+<section class="content-card" id="kuis">
+
+<h2>20. Kuis Interaktif Logika Matematika</h2>
+
+<div class="quiz-intro">
+    <h3>📝 Uji Pemahamanmu!</h3>
+    <p>
+        Jawablah 15 pertanyaan berikut dengan memilih salah satu
+        pilihan A, B, C, atau D.
+    </p>
+    <p>
+        <b>Petunjuk:</b> Setelah memilih jawaban, hasil benar atau
+        salah beserta penjelasannya akan langsung muncul.
+    </p>
+    <p>
+        Setiap soal bernilai 1 poin.
+        Nilai akhir dihitung otomatis dari 15 soal.
+    </p>
+</div>
+
+<div>
+    <b>Progres pengerjaan:</b>
+    <span id="progress-text">0 dari 15 soal dijawab</span>
+    <div class="quiz-progress">
+        <div id="progress-bar"></div>
+    </div>
+</div>
+
+<div id="quiz-container"></div>
+
+<div class="quiz-result" id="quiz-result">
+    <h3>🎉 Kuis Selesai!</h3>
+    <p id="score-text"></p>
+    <p id="score-message"></p>
+    <button class="retry-btn" onclick="ulangKuis()">
+        ↻ Ulangi Kuis
+    </button>
+</div>
+
+</section>
+
+<!-- 21. RANGKUMAN -->
+
+<section class="content-card" id="rangkuman">
+<h2>21. Rangkuman Materi</h2>
+
+<ul>
+<li>Pernyataan mempunyai nilai kebenaran benar atau salah.</li>
+<li>Kalimat terbuka mengandung variabel.</li>
+<li>Negasi merupakan ingkaran suatu pernyataan.</li>
+<li>Konjungsi menggunakan kata "dan".</li>
+<li>Disjungsi menggunakan kata "atau".</li>
+<li>Implikasi berbentuk "jika ... maka ...".</li>
+<li>Biimplikasi berbentuk "jika dan hanya jika".</li>
+<li>Tabel kebenaran menunjukkan nilai kebenaran logika.</li>
+<li>Kuantor terdiri atas universal dan eksistensial.</li>
+<li>Tautologi selalu benar.</li>
+<li>Kontradiksi selalu salah.</li>
+<li>Kontingensi memiliki nilai benar dan salah.</li>
+<li>Aljabar proposisi mempunyai hukum-hukum logika.</li>
+<li>Argumen terdiri atas premis dan kesimpulan.</li>
+<li>Pembuktian dapat dilakukan secara bersyarat dan tak langsung.</li>
+</ul>
+
+<div class="highlight">
+<b>Kesimpulan:</b>
+Logika matematika membantu kita memahami pernyataan,
+menentukan nilai kebenaran, menyusun argumen, dan
+membuktikan suatu kesimpulan secara sistematis.
+</div>
+</section>
+
+<!-- RUMUS DINAMIS -->
+
+<section id="rumus-dinamis" class="content-card">
+<h2>∑ Rumus dan Materi Tambahan</h2>
+<div id="daftar-rumus-kelompok"></div>
+</section>
+
+<!-- KEMBALI KE DASHBOARD (PALING AKHIR) -->
+
+<a href="../dashboard.html" class="back-dashboard">
+    ← Kembali ke Dashboard
+</a>
+
+</main>
+
+<footer>
+    <p>🩵 NEXORA MATHVERSE - Kelompok 4</p>
+    <p>Explore the beauty of mathematical logic.</p>
+</footer>
+
+<!-- JAVASCRIPT KUIS -->
+
+<script>
+
+const daftarSoal = [
+
+{
+    soal: "1. Apa yang dimaksud dengan logika matematika?",
+    pilihan: [
+        "Ilmu yang mempelajari bentuk bangun datar",
+        "Ilmu yang mempelajari prinsip penalaran yang benar",
+        "Ilmu yang mempelajari perhitungan uang",
+        "Ilmu yang mempelajari pengukuran panjang"
+    ],
+    benar: 1,
+    penjelasan: "Logika matematika merupakan cabang matematika yang mempelajari prinsip penalaran, nilai kebenaran, dan cara menarik kesimpulan yang sahih."
+},
+
+{
+    soal: "2. Kalimat yang mempunyai nilai benar atau salah disebut ...",
+    pilihan: [
+        "Kalimat tanya",
+        "Kalimat perintah",
+        "Pernyataan",
+        "Kalimat harapan"
+    ],
+    benar: 2,
+    penjelasan: "Pernyataan adalah kalimat deklaratif yang dapat ditentukan nilai kebenarannya, yaitu benar atau salah."
+},
+
+{
+    soal: "3. Negasi dari pernyataan 'Hari ini hujan' adalah ...",
+    pilihan: [
+        "Hari ini sangat hujan",
+        "Hari ini tidak hujan",
+        "Besok akan hujan",
+        "Kemarin hujan"
+    ],
+    benar: 1,
+    penjelasan: "Negasi merupakan ingkaran suatu pernyataan. Karena pernyataannya adalah hari ini hujan, negasinya adalah hari ini tidak hujan."
+},
+
+{
+    soal: "4. Lambang konjungsi adalah ...",
+    pilihan: [
+        "∨",
+        "⇒",
+        "∧",
+        "⇔"
+    ],
+    benar: 2,
+    penjelasan: "Konjungsi dilambangkan dengan ∧ dan dibaca 'dan'. Konjungsi hanya bernilai benar apabila kedua pernyataan benar."
+},
+
+{
+    soal: "5. Jika p benar dan q salah, nilai p ∧ q adalah ...",
+    pilihan: [
+        "Benar",
+        "Salah",
+        "Tidak diketahui",
+        "Keduanya benar"
+    ],
+    benar: 1,
+    penjelasan: "Konjungsi membutuhkan kedua pernyataan benar. Karena q salah, maka p ∧ q bernilai salah."
+},
+
+{
+    soal: "6. Disjungsi menggunakan kata penghubung ...",
+    pilihan: [
+        "Dan",
+        "Jika",
+        "Atau",
+        "Hanya jika"
+    ],
+    benar: 2,
+    penjelasan: "Disjungsi dilambangkan dengan ∨ dan menggunakan kata penghubung 'atau'."
+},
+
+{
+    soal: "7. Jika p salah dan q salah, nilai p ∨ q adalah ...",
+    pilihan: [
+        "Benar",
+        "Salah",
+        "Tidak diketahui",
+        "Tidak dapat ditentukan"
+    ],
+    benar: 1,
+    penjelasan: "Disjungsi inklusif hanya salah apabila kedua pernyataannya salah."
+},
+
+{
+    soal: "8. Implikasi mempunyai bentuk ...",
+    pilihan: [
+        "p dan q",
+        "p atau q",
+        "Jika p maka q",
+        "p jika dan hanya jika q"
+    ],
+    benar: 2,
+    penjelasan: "Implikasi merupakan pernyataan berbentuk jika p maka q dan dilambangkan dengan p ⇒ q."
+},
+
+{
+    soal: "9. Implikasi p ⇒ q bernilai salah ketika ...",
+    pilihan: [
+        "p benar dan q benar",
+        "p benar dan q salah",
+        "p salah dan q benar",
+        "p salah dan q salah"
+    ],
+    benar: 1,
+    penjelasan: "Satu-satunya kondisi yang membuat implikasi salah adalah ketika anteseden p benar tetapi konsekuen q salah."
+},
+
+{
+    soal: "10. Biimplikasi menggunakan kalimat ...",
+    pilihan: [
+        "Dan",
+        "Atau",
+        "Jika maka",
+        "Jika dan hanya jika"
+    ],
+    benar: 3,
+    penjelasan: "Biimplikasi dilambangkan dengan ⇔ dan dibaca 'jika dan hanya jika'."
+},
+
+{
+    soal: "11. Lambang kuantor universal adalah ...",
+    pilihan: [
+        "∃",
+        "∀",
+        "∧",
+        "∨"
+    ],
+    benar: 1,
+    penjelasan: "Kuantor universal menggunakan simbol ∀ dan menyatakan bahwa suatu sifat berlaku untuk semua objek dalam himpunan tertentu."
+},
+
+{
+    soal: "12. Pernyataan yang selalu benar disebut ...",
+    pilihan: [
+        "Kontradiksi",
+        "Kontingensi",
+        "Tautologi",
+        "Negasi"
+    ],
+    benar: 2,
+    penjelasan: "Tautologi merupakan pernyataan majemuk yang selalu bernilai benar untuk semua kemungkinan nilai kebenaran."
+},
+
+{
+    soal: "13. Pernyataan yang selalu salah disebut ...",
+    pilihan: [
+        "Tautologi",
+        "Kontradiksi",
+        "Kontingensi",
+        "Implikasi"
+    ],
+    benar: 1,
+    penjelasan: "Kontradiksi adalah pernyataan majemuk yang selalu bernilai salah dalam seluruh kemungkinan nilai kebenaran."
+},
+
+{
+    soal: "14. Aturan inferensi yang menggunakan p ⇒ q dan p untuk menyimpulkan q disebut ...",
+    pilihan: [
+        "Modus ponens",
+        "Modus tollens",
+        "Silogisme disjungtif",
+        "Kontradiksi"
+    ],
+    benar: 0,
+    penjelasan: "Modus ponens menggunakan premis p ⇒ q dan p untuk memperoleh kesimpulan q."
+},
+
+{
+    soal: "15. Argumen yang kesimpulannya mengikuti secara logis dari premis disebut ...",
+    pilihan: [
+        "Argumen tidak valid",
+        "Argumen terbuka",
+        "Argumen valid",
+        "Argumen kontradiksi"
+    ],
+    benar: 2,
+    penjelasan: "Argumen valid adalah argumen yang kesimpulannya mengikuti secara logis dari premis-premisnya. Tidak mungkin semua premis benar sementara kesimpulannya salah."
+}
+
+];
+
+let jumlahBenar = 0;
+let jumlahDijawab = 0;
+let soalTerjawab = [];
+
+function tampilkanKuis() {
+
+    const tempat = document.getElementById("quiz-container");
+
+    tempat.innerHTML = "";
+
+    daftarSoal.forEach((soal, index) => {
+
+        const kartu = document.createElement("div");
+        kartu.className = "quiz-question";
+        kartu.id = "soal-" + index;
+
+        let isi = `
+            <div class="question-number">SOAL ${index + 1} DARI 15</div>
+            <div class="question-text">${soal.soal}</div>
+        `;
+
+        soal.pilihan.forEach((pilihan, nomor) => {
+
+            const huruf = ["A", "B", "C", "D"][nomor];
+
+            isi += `
+                <button
+                    class="option-btn"
+                    id="opsi-${index}-${nomor}"
+                    onclick="periksaJawaban(${index}, ${nomor})">
+                    ${huruf}. ${pilihan}
+                </button>
+            `;
+
+        });
+
+        isi += `
+            <div class="feedback" id="feedback-${index}"></div>
+        `;
+
+        kartu.innerHTML = isi;
+        tempat.appendChild(kartu);
+
+    });
+
+}
+
+function periksaJawaban(index, pilihan) {
+
+    if (soalTerjawab[index]) {
+        return;
+    }
+
+    soalTerjawab[index] = true;
+    jumlahDijawab++;
+
+    const soal = daftarSoal[index];
+    const benar = pilihan === soal.benar;
+
+    if (benar) {
+        jumlahBenar++;
+    }
+
+    soal.pilihan.forEach((item, nomor) => {
+
+        const tombol = document.getElementById(
+            `opsi-${index}-${nomor}`
+        );
+
+        tombol.disabled = true;
+
+        if (nomor === soal.benar) {
+            tombol.classList.add("correct");
+        }
+
+        if (nomor === pilihan && !benar) {
+            tombol.classList.add("wrong");
+        }
+
+    });
+
+    const feedback = document.getElementById(
+        "feedback-" + index
+    );
+
+    feedback.className = benar
+        ? "feedback correct-feedback"
+        : "feedback wrong-feedback";
+
+    const hurufBenar = ["A", "B", "C", "D"][soal.benar];
+
+    feedback.innerHTML = `
+        <b>${benar ? "✓ Jawaban Benar!" : "✗ Jawaban Belum Tepat"}</b>
+        <p><b>Jawaban yang benar: ${hurufBenar}.</b>
+        ${soal.pilihan[soal.benar]}</p>
+        <p><b>Penjelasan:</b> ${soal.penjelasan}</p>
+    `;
+
+    perbaruiProgres();
+
+    if (jumlahDijawab === daftarSoal.length) {
+        tampilkanHasil();
+    }
+
+}
+
+function perbaruiProgres() {
+
+    const persen = (jumlahDijawab / daftarSoal.length) * 100;
+
+    document.getElementById("progress-bar").style.width =
+        persen + "%";
+
+    document.getElementById("progress-text").textContent =
+        jumlahDijawab + " dari 15 soal dijawab";
+
+}
+
+function tampilkanHasil() {
+
+    const nilai = Math.round(
+        (jumlahBenar / daftarSoal.length) * 100
+    );
+
+    document.getElementById("score-text").innerHTML = `
+        <b>Jawaban benar:</b> ${jumlahBenar} dari 15 soal<br>
+        <b>Jawaban salah:</b> ${15 - jumlahBenar} soal<br>
+        <b>Nilai akhir:</b> ${nilai}/100
+    `;
+
+    let pesan = "";
+
+    if (nilai >= 90) {
+        pesan = "Luar biasa! Kamu sangat memahami Logika Matematika. 🌟";
+    } else if (nilai >= 75) {
+        pesan = "Bagus! Pemahamanmu sudah baik. Terus pertahankan! 🩵";
+    } else if (nilai >= 60) {
+        pesan = "Cukup baik! Pelajari kembali beberapa materi agar semakin paham.";
+    } else {
+        pesan = "Jangan menyerah! Pelajari kembali materinya dan coba lagi. ☁️";
+    }
+
+    document.getElementById("score-message").textContent = pesan;
+
+    const hasil = document.getElementById("quiz-result");
+
+    hasil.style.display = "block";
+
+    hasil.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+function ulangKuis() {
+
+    jumlahBenar = 0;
+    jumlahDijawab = 0;
+    soalTerjawab = [];
+
+    document.getElementById("quiz-result").style.display = "none";
+
+    perbaruiProgres();
+    tampilkanKuis();
+
+    document.getElementById("kuis").scrollIntoView({
+        behavior: "smooth"
+    });
+
+}
+
+// MENJALANKAN KUIS
+
+tampilkanKuis();
+
+</script>
+
+<!-- SCRIPT RUMUS DINAMIS SEBELUMNYA -->
+
+<script src="../../assets/js/rumus.js"></script>
+
+</body>
+</html>

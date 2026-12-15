@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Media Pembelajaran | NEXORA MATHVERSE</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 25px;
+            font-family: Arial, sans-serif;
+            background: #f5f5ff;
+            color: #4d5275;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1 {
+            color: #7189d8;
+            text-align: center;
+        }
+
+        .form-box, .media-card {
+            background: white;
+            padding: 24px;
+            margin: 20px 0;
+            border-radius: 18px;
+            box-shadow: 0 4px 15px #deddf0;
+        }
+
+        label {
+            display: block;
+            margin: 15px 0 8px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dce0fa;
+            border-radius: 10px;
+            font-size: 15px;
+        }
+
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        button {
+            padding: 11px 18px;
+            margin: 12px 5px 0 0;
+            border: none;
+            border-radius: 10px;
+            background: #8299df;
+            color: white;
+            cursor: pointer;
+        }
+
+        .hapus {
+            background: #e58d9c;
+        }
+
+        .media-card img,
+        .media-card video,
+        .media-card iframe {
+            width: 100%;
+            max-height: 400px;
+            border-radius: 12px;
+            margin-top: 12px;
+        }
+
+        .media-card iframe {
+            height: 350px;
+        }
+
+        .kosong {
+            text-align: center;
+            padding: 25px;
+            background: white;
+            border-radius: 15px;
+        }
+
+        .keterangan {
+            color: #8589a6;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🖼️ Media Pembelajaran</h1>
+
+    <p style="text-align:center;">
+        NEXORA MATHVERSE
+        <br>
+        Explore My Mathematical Universe
+    </p>
+
+    <div class="form-box">
+
+        <h2>➕ Tambahkan Media</h2>
+
+        <label>Judul Media</label>
+        <input
+            type="text"
+            id="judulMedia"
+            placeholder="Masukkan judul media"
+        >
+
+        <label>Jenis Media</label>
+        <select id="jenisMedia">
+            <option value="">Pilih jenis media</option>
+            <option value="gambar">Gambar</option>
+            <option value="video">Video</option>
+            <option value="dokumen">Dokumen</option>
+        </select>
+
+        <label>Deskripsi</label>
+        <textarea
+            id="deskripsiMedia"
+            placeholder="Tuliskan deskripsi media"
+        ></textarea>
+
+        <label>Unggah File</label>
+        <input
+            type="file"
+            id="fileMedia"
+            accept="image/*,video/*,.pdf,.doc,.docx,.ppt,.pptx"
+        >
+
+        <p class="keterangan">
+            Pilih gambar, video, atau dokumen dari perangkatmu.
+        </p>
+
+        <label>Atau Masukkan Tautan Media</label>
+        <input
+            type="url"
+            id="tautanMedia"
+            placeholder="https://..."
+        >
+
+        <button type="button" onclick="tambahMedia()">
+            ➕ Simpan Media
+        </button>
+
+        <button type="button" onclick="batalEditMedia()">
+            Batal Edit
+        </button>
+
+    </div>
+
+    <h2>📚 Koleksi Media Pembelajaran</h2>
+
+    <div id="daftarMedia"></div>
+
+    <button
+        type="button"
+        onclick="location.href='dashboard.html'"
+    >
+        ← Kembali ke Dashboard
+    </button>
+
+</div>
+
+<script>
+
+    let semuaMedia = [];
+    let mediaSedangDiedit = null;
+    let alamatSementara = [];
+
+    // MEMBUKA DATABASE
+
+    async function bukaDatabaseMedia() {
+
+        return new Promise((resolve, reject) => {
+
+            const request = indexedDB.open(
+                "NexoraMediaDB",
+                3
+            );
+
+            request.onupgradeneeded = function(event) {
+
+                const db = event.target.result;
+
+                if (!db.objectStoreNames.contains("media")) {
+
+                    db.createObjectStore("media", {
+                        keyPath: "id"
+                    });
+
+                }
+            };
+
+            request.onsuccess = function(event) {
+                resolve(event.target.result);
+            };
+
+            request.onerror = function() {
+                reject(request.error);
+            };
+
+        });
+    }
+
+
+    // MENGAMBIL SEMUA MEDIA
+
+    async function ambilSemuaMedia() {
+
+        const db = await bukaDatabaseMedia();
+
+        return new Promise((resolve, reject) => {
+
+            const transaksi = db.transaction(
+                "media",
+                "readonly"
+            );
+
+            const store = transaksi.objectStore("media");
+
+            const request = store.getAll();
+
+            request.onsuccess = function() {
+                resolve(request.result);
+            };
+
+            request.onerror = function() {
+                reject(request.error);
+            };
+
+            transaksi.oncomplete = function() {
+                db.close();
+            };
+
+        });
+    }
+
+
+    // MENYIMPAN MEDIA
+
+    async function simpanMediaDatabase(data) {
+
+        const db = await bukaDatabaseMedia();
+
+        return new Promise((resolve, reject) => {
+
+            const transaksi = db.transaction(
+                "media",
+                "readwrite"
+            );
+
+            const store = transaksi.objectStore("media");
+
+            store.put(data);
+
+            transaksi.oncomplete = function() {
+                db.close();
+                resolve();
+            };
+
+            transaksi.onerror = function() {
+                db.close();
+                reject(transaksi.error);
+            };
+
+        });
+    }
+
+
+    // MENGHAPUS MEDIA DARI DATABASE
+
+    async function hapusMediaDatabase(id) {
+
+        const db = await bukaDatabaseMedia();
+
+        return new Promise((resolve, reject) => {
+
+            const transaksi = db.transaction(
+                "media",
+                "readwrite"
+            );
+
+            const store = transaksi.objectStore("media");
+
+            store.delete(id);
+
+            transaksi.oncomplete = function() {
+                db.close();
+                resolve();
+            };
+
+            transaksi.onerror = function() {
+                db.close();
+                reject(transaksi.error);
+            };
+
+        });
+    }
+
+
+    // MENAMBAHKAN ATAU MENGEDIT MEDIA
+
+    async function tambahMedia() {
+
+        const judul = document.getElementById("judulMedia").value.trim();
+
+        const jenis = document.getElementById("jenisMedia").value;
+
+        const deskripsi = document.getElementById("deskripsiMedia").value.trim();
+
+        const tautan = document.getElementById("tautanMedia").value.trim();
+
+        const file = document.getElementById("fileMedia").files[0];
+
+        if (!judul || !jenis) {
+            alert("Mohon lengkapi judul dan jenis media!");
+            return;
+        }
+
+        if (!file && !tautan && mediaSedangDiedit === null) {
+            alert("Silakan unggah file atau masukkan tautan media!");
+            return;
+        }
+
+        if (file) {
+
+            if (jenis === "gambar" && !file.type.startsWith("image/")) {
+                alert("Silakan pilih file gambar!");
+                return;
+            }
+
+            if (jenis === "video" && !file.type.startsWith("video/")) {
+                alert("Silakan pilih file video!");
+                return;
+            }
+
+            if (
+                jenis === "dokumen" &&
+                !(
+                    file.type === "application/pdf" ||
+                    file.type.includes("word") ||
+                    file.type.includes("presentation") ||
+                    /\.(pdf|doc|docx|ppt|pptx)$/i.test(file.name)
+                )
+            ) {
+                alert("Silakan pilih file dokumen yang didukung!");
+                return;
+            }
+        }
+
+        let dataLama = null;
+
+        if (mediaSedangDiedit !== null) {
+            dataLama = semuaMedia.find(
+                item => item.id === mediaSedangDiedit
+            );
+        }
+
+        const data = {
+
+            id: mediaSedangDiedit !== null
+                ? mediaSedangDiedit
+                : Date.now(),
+
+            judul: judul,
+
+            jenis: jenis,
+
+            deskripsi: deskripsi,
+
+            tautan: tautan || (dataLama ? dataLama.tautan : ""),
+
+            file: file || (dataLama ? dataLama.file : null)
+
+        };
+
+        try {
+
+            await simpanMediaDatabase(data);
+
+            alert(
+                mediaSedangDiedit !== null
+                ? "Media berhasil diperbarui!"
+                : "Media berhasil ditambahkan!"
+            );
+
+            batalEditMedia();
+
+            await tampilkanMedia();
+
+        } catch (error) {
+
+            alert("Media gagal disimpan. Periksa kapasitas penyimpanan perangkat.");
+
+            console.error(error);
+
+        }
+
+    }
+
+
+    // MENAMPILKAN SEMUA MEDIA
+
+    async function tampilkanMedia() {
+
+        const daftar = document.getElementById("daftarMedia");
+
+        alamatSementara.forEach(url => URL.revokeObjectURL(url));
+
+        alamatSementara = [];
+
+        daftar.innerHTML = "";
+
+        try {
+
+            semuaMedia = await ambilSemuaMedia();
+
+            if (semuaMedia.length === 0) {
+
+                daftar.innerHTML =
+                    '<div class="kosong">Belum ada media pembelajaran.</div>';
+
+                return;
+            }
+
+            semuaMedia.forEach(media => {
+
+                const kartu = document.createElement("div");
+
+                kartu.className = "media-card";
+
+                const judul = document.createElement("h3");
+
+                judul.textContent = media.judul || "Tanpa Judul";
+
+                const deskripsi = document.createElement("p");
+
+                deskripsi.textContent = media.deskripsi || "";
+
+                const jenis = document.createElement("p");
+
+                jenis.textContent =
+                    "Jenis Media: " + (media.jenis || "Tidak diketahui");
+
+                kartu.append(judul, jenis, deskripsi);
+
+                let sumber = "";
+
+                if (media.file instanceof Blob) {
+
+                    sumber = URL.createObjectURL(media.file);
+
+                    alamatSementara.push(sumber);
+
+                } else if (media.tautan) {
+
+                    sumber = media.tautan;
+
+                }
+
+                if (sumber) {
+
+                    if (media.jenis === "gambar") {
+
+                        const gambar = document.createElement("img");
+
+                        gambar.src = sumber;
+
+                        gambar.alt = media.judul || "Gambar pembelajaran";
+
+                        kartu.appendChild(gambar);
+
+                    } else if (media.jenis === "video") {
+
+                        if (media.file instanceof Blob) {
+
+                            const video = document.createElement("video");
+
+                            video.src = sumber;
+
+                            video.controls = true;
+
+                            kartu.appendChild(video);
+
+                        } else {
+
+                            const link = document.createElement("a");
+
+                            link.href = sumber;
+
+                            link.target = "_blank";
+
+                            link.rel = "noopener noreferrer";
+
+                            link.textContent = "▶️ Buka Video";
+
+                            kartu.appendChild(link);
+
+                        }
+
+                    } else if (media.jenis === "dokumen") {
+
+                        if (
+                            media.file instanceof Blob &&
+                            media.file.type === "application/pdf"
+                        ) {
+
+                            const pdf = document.createElement("iframe");
+
+                            pdf.src = sumber;
+
+                            kartu.appendChild(pdf);
+
+                        } else {
+
+                            const link = document.createElement("a");
+
+                            link.href = sumber;
+
+                            link.target = "_blank";
+
+                            link.rel = "noopener noreferrer";
+
+                            link.textContent = "📄 Buka atau lihat dokumen";
+
+                            kartu.appendChild(link);
+
+                        }
+
+                    }
+
+                }
+
+                const tombolEdit = document.createElement("button");
+
+                tombolEdit.textContent = "✏️ Edit";
+
+                tombolEdit.onclick = function() {
+                    editMedia(media.id);
+                };
+
+                const tombolHapus = document.createElement("button");
+
+                tombolHapus.textContent = "🗑️ Hapus";
+
+                tombolHapus.className = "hapus";
+
+                tombolHapus.onclick = function() {
+                    hapusMedia(media.id);
+                };
+
+                kartu.append(tombolEdit, tombolHapus);
+
+                daftar.appendChild(kartu);
+
+            });
+
+        } catch (error) {
+
+            daftar.textContent = "Media gagal dimuat. Periksa database.";
+
+            console.error(error);
+
+        }
+
+    }
+
+
+    // EDIT MEDIA
+
+    function editMedia(id) {
+
+        const media = semuaMedia.find(
+            item => item.id === id
+        );
+
+        if (!media) return;
+
+        mediaSedangDiedit = id;
+
+        document.getElementById("judulMedia").value =
+            media.judul || "";
+
+        document.getElementById("jenisMedia").value =
+            media.jenis || "";
+
+        document.getElementById("deskripsiMedia").value =
+            media.deskripsi || "";
+
+        document.getElementById("tautanMedia").value =
+            media.tautan || "";
+
+        document.getElementById("fileMedia").value = "";
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+
+
+    // HAPUS MEDIA
+
+    async function hapusMedia(id) {
+
+        if (!confirm("Yakin ingin menghapus media ini?")) {
+            return;
+        }
+
+        try {
+
+            await hapusMediaDatabase(id);
+
+            alert("Media berhasil dihapus!");
+
+            await tampilkanMedia();
+
+        } catch (error) {
+
+            alert("Media gagal dihapus.");
+
+            console.error(error);
+
+        }
+
+    }
+
+
+    // MEMBATALKAN EDIT
+
+    function batalEditMedia() {
+
+        mediaSedangDiedit = null;
+
+        document.getElementById("judulMedia").value = "";
+
+        document.getElementById("jenisMedia").value = "";
+
+        document.getElementById("deskripsiMedia").value = "";
+
+        document.getElementById("tautanMedia").value = "";
+
+        document.getElementById("fileMedia").value = "";
+
+    }
+
+
+    // MEMULAI HALAMAN
+
+    tampilkanMedia();
+
+</script>
+
+</body>
+</html>

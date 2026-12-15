@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin | NEXORA MATHVERSE</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f4f6ff;
+            color: #59627d;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(180deg, #dff0ff, #eee7ff);
+            padding: 25px 18px;
+            flex-shrink: 0;
+        }
+
+        .logo {
+            text-align: center;
+            color: #8176bd;
+            margin-bottom: 35px;
+        }
+
+        .logo h2 {
+            font-size: 20px;
+        }
+
+        .logo p {
+            font-size: 11px;
+            margin-top: 6px;
+        }
+
+        .menu-title {
+            font-size: 11px;
+            color: #9691bb;
+            margin: 20px 10px 10px;
+            letter-spacing: 1px;
+        }
+
+        .menu a {
+            display: block;
+            text-decoration: none;
+            color: #68708f;
+            padding: 13px 15px;
+            border-radius: 12px;
+            margin-bottom: 7px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .menu a:hover,
+        .menu a.active {
+            background: white;
+            color: #8878c5;
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            flex: 1;
+            padding: 30px;
+            min-width: 0;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            color: #8176bd;
+            font-size: 25px;
+        }
+
+        .admin-label {
+            background: white;
+            padding: 12px 18px;
+            border-radius: 12px;
+            font-size: 13px;
+        }
+
+        .welcome {
+            background: linear-gradient(110deg, #cce6ff, #e5d9ff);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            color: #626c94;
+        }
+
+        .welcome h2 {
+            margin-bottom: 10px;
+        }
+
+        /* KARTU MENU */
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 18px;
+            box-shadow: 0 5px 18px rgba(120, 140, 190, 0.10);
+        }
+
+        .card .icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .card h3 {
+            color: #897bc1;
+            margin-bottom: 9px;
+            font-size: 16px;
+        }
+
+        .card p {
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px 0 5px;
+            font-size: 12px;
+            color: #a1a9bf;
+        }
+
+        /* TAMPILAN HP */
+        @media (max-width: 700px) {
+            .layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .logo {
+                margin-bottom: 15px;
+            }
+
+            .menu {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 7px;
+            }
+
+            .menu-title {
+                display: none;
+            }
+
+            .menu a {
+                background: rgba(255, 255, 255, 0.55);
+                margin: 0;
+                padding: 10px;
+                font-size: 12px;
+            }
+
+            .main {
+                padding: 20px;
+            }
+
+            .topbar h1 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+
+            <div class="logo">
+                <h2>NEXORA MATHVERSE</h2>
+                <p>ADMIN CONTROL CENTER</p>
+            </div>
+
+            <div class="menu-title">MENU UTAMA</div>
+
+            <nav class="menu">
+                <a href="#" class="active">🏠 Dashboard</a>
+                <a href="#kelompok">📚 Kelompok 1–5</a>
+                <a href="#materi">📖 Materi</a>
+                <a href="#rumus">∑ Rumus</a>
+                <a href="#soal">📝 Contoh Soal</a>
+                <a href="#media">🖼️ Media Pembelajaran</a>
+                <a href="#kuis">🧩 Kuis & Latihan</a>
+                <a href="#pengaturan">🎨 Pengaturan Website</a>
+                <a href="#profil">👤 Profil Admin</a>
+            </nav>
+
+            <div class="menu-title">AKUN</div>
+
+            <nav class="menu">
+                <a href="login.html">↪ Logout</a>
+            </nav>
+
+        </aside>
+
+        <main class="main">
+
+            <div class="topbar">
+                <h1>Dashboard</h1>
+                <div class="admin-label">👤 Administrator</div>
+            </div>
+
+            <section class="welcome">
+                <h2>Welcome to NEXORA MATHVERSE! ☁️</h2>
+                <p>
+                    Kelola seluruh pembelajaran matematika
+                    dalam satu tempat.
+                </p>
+            </section>
+
+            <section class="cards">
+
+                <div class="card" id="kelompok">
+                    <div class="icon">📚</div>
+                    <h3>Kelompok 1–5</h3>
+                    <p>Kelola lima kelompok pembelajaran.</p>
+                </div>
+
+                <div class="card" id="materi">
+                    <div class="icon">📖</div>
+                    <h3>Materi</h3>
+                    <p>Tambah, edit, dan hapus materi.</p>
+                </div>
+
+                <div class="card" id="rumus">
+                    <div class="icon">∑</div>
+                    <h3>Rumus</h3>
+                    <p>Kelola rumus matematika.</p>
+                </div>
+
+                <div class="card" id="soal">
+                    <div class="icon">📝</div>
+                    <h3>Contoh Soal</h3>
+                    <p>Kelola soal dan pembahasan.</p>
+                </div>
+
+                <div class="card" id="media">
+                    <div class="icon">🖼️</div>
+                    <h3>Media Pembelajaran</h3>
+                    <p>Kelola gambar, video, dan dokumen.</p>
+                </div>
+
+                <div class="card" id="kuis">
+                    <div class="icon">🧩</div>
+                    <h3>Kuis & Latihan</h3>
+                    <p>Kelola pertanyaan dan latihan.</p>
+                </div>
+
+                <div class="card" id="pengaturan">
+                    <div class="icon">🎨</div>
+                    <h3>Pengaturan Website</h3>
+                    <p>Atur tema dan tampilan website.</p>
+                </div>
+
+                <div class="card" id="profil">
+                    <div class="icon">👤</div>
+                    <h3>Profil Admin</h3>
+                    <p>Informasi administrator.</p>
+                </div>
+
+            <section class="manage-section" id="kelola-materi">
+
+                <h2>📖 Kelola Materi</h2>
+                <p>Tambahkan dan atur materi pembelajaran matematika.</p>
+
+                <div class="form-materi">
+                    <input type="text" id="judulMateri"
+                        placeholder="Masukkan judul materi">
+
+                    <select id="pilihKelompok">
+                        <option value="">Pilih Kelompok</option>
+                        <option value="Kelompok 1">Kelompok 1</option>
+                        <option value="Kelompok 2">Kelompok 2</option>
+                        <option value="Kelompok 3">Kelompok 3</option>
+                        <option value="Kelompok 4">Kelompok 4</option>
+                        <option value="Kelompok 5">Kelompok 5</option>
+                    </select>
+
+                    <textarea id="isiMateri"
+                        placeholder="Tuliskan isi materi"></textarea>
+
+                    <button type="button" onclick="tambahMateri()">
+                        ➕ Tambahkan Materi
+                    </button>
+                </div>
+
+                <div id="daftarMateri"></div>
+
+            </section>
+                © 2026 NEXORA MATHVERSE
+                <br>
+                Explore · Learn · Discover
+            </footer>
+
+        </main>
+
+    </div>
+
+</body>
+
+<script>
+    let materiSedangDiedit = null;
+let semuaMateri = JSON.parse(localStorage.getItem("materiNexora")) || [];
+
+function simpanMateri() {
+    localStorage.setItem("materiNexora", JSON.stringify(semuaMateri));
+}
+
+function tampilkanMateri() {
+    const daftar = document.getElementById("daftarMateri");
+    daftar.innerHTML = "";
+
+    semuaMateri.forEach((materi, index) => {
+        const kartu = document.createElement("div");
+        kartu.className = "card";
+
+        const judul = document.createElement("h3");
+        judul.textContent = materi.judul;
+
+        const kelompok = document.createElement("p");
+        kelompok.className = "kelompok";
+        kelompok.textContent = materi.kelompok;
+
+        const isi = document.createElement("p");
+        isi.className = "isi";
+        isi.textContent = materi.isi;
+
+        const edit = document.createElement("button");
+        edit.textContent = "✏️ Edit";
+
+        edit.onclick = function () {
+            document.getElementById("judulMateri").value = materi.judul;
+            document.getElementById("pilihKelompok").value = materi.kelompok;
+            document.getElementById("isiMateri").value = materi.isi;
+
+            materiSedangDiedit = index;
+            document.querySelector(".form-materi button").textContent =
+                "💾 Simpan Perubahan";
+        };
+
+        const hapus = document.createElement("button");
+        hapus.textContent = "🗑️ Hapus";
+
+        hapus.onclick = function () {
+            if (confirm("Yakin ingin menghapus materi ini?")) {
+                semuaMateri.splice(index, 1);
+                simpanMateri();
+                tampilkanMateri();
+                materiSedangDiedit = null;
+
+                document.querySelector(".form-materi button").textContent =
+                    "➕ Tambahkan Materi";
+            }
+        };
+
+        kartu.append(judul, kelompok, isi, edit, hapus);
+        daftar.appendChild(kartu);
+    });
+}
+
+function tambahMateri() {
+    const judul = document.getElementById("judulMateri").value.trim();
+    const kelompok = document.getElementById("pilihKelompok").value;
+    const isi = document.getElementById("isiMateri").value.trim();
+
+    if (!judul || !kelompok || !isi) {
+        alert("Mohon lengkapi semua data materi!");
+        return;
+    }
+
+    const dataBaru = { judul, kelompok, isi };
+
+    if (materiSedangDiedit !== null) {
+        semuaMateri[materiSedangDiedit] = dataBaru;
+        materiSedangDiedit = null;
+        alert("Materi berhasil diperbarui!");
+    } else {
+        semuaMateri.push(dataBaru);
+        alert("Materi berhasil ditambahkan!");
+    }
+
+    simpanMateri();
+    tampilkanMateri();
+
+    document.getElementById("judulMateri").value = "";
+    document.getElementById("pilihKelompok").value = "";
+    document.getElementById("isiMateri").value = "";
+
+    document.querySelector(".form-materi button").textContent =
+        "➕ Tambahkan Materi";
+}
+
+tampilkanMateri();
+</script>
+
+</html>
