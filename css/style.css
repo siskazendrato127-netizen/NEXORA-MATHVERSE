@@ -1,0 +1,122 @@
+body {
+    background-color: #f5f5ff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+ body {
+    font-family: Arial, sans-serif;
+    color: #34365b;
+ }
+
+ header {
+    background: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 15px #d9d8ee;
+ }
+
+ .logo {
+    color: #7189d8;
+    font-size: 22px;
+    font-weight: bold;
+ }
+
+ .hero {
+    text-align: center;
+    padding: 85px 20px;
+    background: linear-gradient(135deg, #dce9ff, #eadfff);
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.hero button {
+    background: #788fe0;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 25px;
+    cursor: pointer;
+}
+
+.groups {
+    padding: 50px 8%;
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        #C9E2FF,
+        #DDCEFF,
+        #FFD9E8
+    );
+    border-radius: 30px;
+    margin: 25px 3%;
+}
+
+.group-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.group-card {
+    padding: 30px 15px;
+    border-radius: 22px;
+    border: 1px solid #ffffff;
+    box-shadow: 0 5px 18px rgba(150, 150, 190, 0.15);
+    transition: 0.3s ease;
+}
+
+/* Warna setiap kelompok */
+.group-card:nth-child(1) {
+    background: #DCEBFF;
+}
+
+.group-card:nth-child(2) {
+    background: #E9DFFF;
+}
+
+.group-card:nth-child(3) {
+    background: #DDF5EB;
+}
+
+.group-card:nth-child(4) {
+    background: #FFE5EF;
+}
+
+.group-card:nth-child(5) {
+    background: #FFF0D9;
+}
+
+/* Efek ketika kursor diarahkan */
+.group-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 22px rgba(150, 150, 190, 0.22);
+}
+
+.symbol {
+    font-size: 35px;
+    color: #8498e3;
+    margin-bottom: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #e5e8ff;
+}
+
