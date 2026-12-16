@@ -1,0 +1,1494 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Kelompok 5 | NEXORA MATHVERSE</title>
+
+<script>
+window.MathJax = {
+    tex: {
+        inlineMath: [['\\(', '\\)']],
+        displayMath: [['\\[', '\\]']]
+    }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5ff;
+    color: #343653;
+    line-height: 1.8;
+}
+
+header {
+    background: linear-gradient(135deg, #dce9ff, #eadfff, #f8e4f2);
+    padding: 45px 20px;
+    text-align: center;
+    border-radius: 0 0 30px 30px;
+}
+
+header h1 {
+    color: #5369ad;
+    font-size: 30px;
+}
+
+header h2 {
+    color: #687dc4;
+    border: none;
+}
+
+header p {
+    color: #62658b;
+}
+
+.container {
+    width: 92%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+/* NAVIGASI */
+
+.navigation {
+    background: white;
+    padding: 20px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px #deddf0;
+    border: 1px solid #e1e5ff;
+}
+
+.navigation h2 {
+    font-size: 19px;
+    color: #687dc4;
+    border: none;
+    margin-bottom: 12px;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.nav-links a {
+    background: #edf0ff;
+    color: #6478b9;
+    text-decoration: none;
+    padding: 8px 13px;
+    border-radius: 10px;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    background: #8296d8;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* KARTU MATERI */
+
+.content-card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 20px;
+    border: 1px solid #e1e5ff;
+    box-shadow: 0 5px 18px #deddf0;
+    scroll-margin-top: 20px;
+}
+
+.content-card h2 {
+    color: #687dc4;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #e6e9ff;
+    padding-bottom: 8px;
+}
+
+h3 {
+    color: #8172bd;
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
+p {
+    margin-bottom: 12px;
+    text-align: justify;
+}
+
+ul, ol {
+    margin: 10px 0 15px 25px;
+}
+
+li {
+    margin-bottom: 7px;
+}
+
+.technology-card {
+    background: linear-gradient(135deg, #f0f4ff, #f8efff);
+    padding: 18px;
+    margin: 15px 0;
+    border-radius: 15px;
+    border: 1px solid #e4e3ff;
+}
+
+.technology-card h3 {
+    margin-top: 0;
+}
+
+.highlight {
+    background: #f0f3ff;
+    border-left: 5px solid #8b9fe0;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.example {
+    background: #f8f1ff;
+    padding: 16px;
+    border-radius: 12px;
+    margin: 15px 0;
+}
+
+.formula {
+    background: #edf5ff;
+    padding: 16px;
+    border-radius: 12px;
+    margin: 15px 0;
+    text-align: center;
+    overflow-x: auto;
+}
+
+/* KUIS */
+
+.quiz-question {
+    background: #f7f5ff;
+    padding: 20px;
+    border-radius: 15px;
+    margin: 20px 0;
+    border: 1px solid #e5e2ff;
+}
+
+.quiz-question h3 {
+    margin-top: 0;
+}
+
+.quiz-options {
+    display: grid;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.option-button {
+    width: 100%;
+    text-align: left;
+    padding: 12px 15px;
+    border: 1px solid #dce1fa;
+    background: white;
+    color: #424665;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.option-button:hover:not(:disabled) {
+    background: #e9edff;
+    border-color: #8296d8;
+}
+
+.option-button:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.option-button.correct {
+    background: #e4f7e9;
+    border-color: #65b77b;
+    color: #236b37;
+}
+
+.option-button.wrong {
+    background: #ffe9e9;
+    border-color: #df8888;
+    color: #a13c3c;
+}
+
+.feedback {
+    display: none;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 12px;
+}
+
+.feedback.correct-feedback {
+    display: block;
+    background: #eaf8ed;
+    border-left: 5px solid #65b77b;
+}
+
+.feedback.wrong-feedback {
+    display: block;
+    background: #fff0f0;
+    border-left: 5px solid #df8888;
+}
+
+.score-box {
+    background: linear-gradient(135deg, #e4ecff, #f4eaff);
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.score-box h3 {
+    margin-top: 0;
+}
+
+#nilai {
+    font-size: 32px;
+    font-weight: bold;
+    color: #647bc0;
+}
+
+.reset-button {
+    background: #a18bd0;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.reset-button:hover {
+    background: #8570b7;
+}
+
+/* TOMBOL KEMBALI */
+
+.back-dashboard {
+    display: inline-block;
+    background: #8296d8;
+    color: white;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 12px;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+.back-dashboard:hover {
+    background: #657bbf;
+    transform: translateY(-3px);
+}
+
+.source-list a {
+    color: #637bc2;
+    overflow-wrap: anywhere;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #77799b;
+}
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 24px;
+    }
+
+    .container {
+        width: 94%;
+    }
+
+    .content-card {
+        padding: 18px;
+    }
+
+    .nav-links a {
+        font-size: 12px;
+    }
+}
+</style>
+</head>
+
+<body data-kelompok="Kelompok 5">
+
+<header>
+    <h1>💻 KELOMPOK 5</h1>
+    <h2>Penerapan Matematika dalam Teknologi Informasi</h2>
+    <p>Menjelajahi hubungan matematika dengan teknologi modern di era digital</p>
+</header>
+
+<div class="container">
+
+<!-- NAVIGASI MATERI -->
+
+<nav class="navigation">
+    <h2>📚 Navigasi Materi</h2>
+
+    <div class="nav-links">
+        <a href="#pengertian">Pengertian</a>
+        <a href="#tujuan">Tujuan</a>
+        <a href="#konsep">Konsep Matematika</a>
+        <a href="#pemrograman">Pemrograman</a>
+        <a href="#ai">Kecerdasan Buatan</a>
+        <a href="#data">Analisis Data</a>
+        <a href="#keamanan">Keamanan Digital</a>
+        <a href="#telekomunikasi">Telekomunikasi</a>
+        <a href="#grafis">Grafis dan Game</a>
+        <a href="#navigasi">Navigasi</a>
+        <a href="#simulasi">Simulasi Teknik</a>
+        <a href="#fintech">Fintech</a>
+        <a href="#pendidikan">Pendidikan</a>
+        <a href="#manfaat">Manfaat</a>
+        <a href="#kesimpulan">Kesimpulan</a>
+        <a href="#contoh-soal">Contoh Soal</a>
+        <a href="#kuis">Kuis 15 Soal</a>
+        <a href="#referensi">Referensi</a>
+    </div>
+</nav>
+
+<!-- 1. PENGERTIAN -->
+
+<section class="content-card" id="pengertian">
+    <h2>1. Pendahuluan dan Pengertian</h2>
+
+    <p>
+        Matematika merupakan salah satu ilmu dasar yang memiliki peranan
+        penting dalam perkembangan teknologi informasi. Matematika tidak
+        hanya berkaitan dengan angka dan perhitungan, tetapi juga digunakan
+        untuk membangun logika, menyusun algoritma, mengolah data,
+        mengenali pola, dan mengembangkan berbagai sistem komputer.
+    </p>
+
+    <p>
+        Berbagai teknologi yang digunakan saat ini, seperti komputer,
+        telepon pintar, kecerdasan buatan, internet, aplikasi digital,
+        dan sistem navigasi, memanfaatkan konsep matematika dalam
+        proses kerjanya.
+    </p>
+
+    <div class="highlight">
+        <strong>Inti pembelajaran:</strong>
+        Matematika menjadi salah satu fondasi yang membantu manusia
+        merancang, mengembangkan, dan memahami teknologi modern.
+    </div>
+</section>
+
+<!-- 2. TUJUAN -->
+
+<section class="content-card" id="tujuan">
+    <h2>2. Tujuan Pembelajaran</h2>
+
+    <p>Setelah mempelajari materi ini, mahasiswa diharapkan mampu:</p>
+
+    <ol>
+        <li>Menjelaskan hubungan matematika dengan teknologi informasi.</li>
+        <li>Mengidentifikasi konsep matematika dalam pemrograman dan algoritma.</li>
+        <li>Memahami penggunaan matematika dalam kecerdasan buatan.</li>
+        <li>Menjelaskan peranan matematika dalam pengolahan dan analisis data.</li>
+        <li>Mengetahui penerapan matematika dalam keamanan digital.</li>
+        <li>Menjelaskan penggunaan matematika dalam grafis, permainan digital, dan navigasi.</li>
+        <li>Memahami pemanfaatan teknologi dalam pembelajaran matematika.</li>
+    </ol>
+</section>
+
+<!-- 3. KONSEP MATEMATIKA -->
+
+<section class="content-card" id="konsep">
+    <h2>3. Konsep Matematika sebagai Dasar Teknologi Informasi</h2>
+
+    <p>
+        Beberapa cabang matematika memiliki hubungan erat dengan
+        perkembangan teknologi informasi. Setiap cabang mempunyai
+        fungsi yang berbeda sesuai dengan kebutuhan teknologi.
+    </p>
+
+    <div class="technology-card">
+        <h3>A. Logika Matematika</h3>
+        <p>
+            Logika matematika digunakan untuk menyusun pernyataan,
+            menentukan kondisi, dan membantu komputer mengambil
+            keputusan berdasarkan aturan tertentu.
+        </p>
+        <div class="example">
+            <strong>Contoh:</strong>
+            Sebuah program menampilkan pesan berhasil apabila pengguna
+            memasukkan data yang sesuai dengan ketentuan.
+        </div>
+    </div>
+
+    <div class="technology-card">
+        <h3>B. Matematika Diskrit</h3>
+        <p>
+            Matematika diskrit mempelajari objek-objek yang terpisah,
+            seperti bilangan bulat, himpunan, relasi, fungsi,
+            kombinatorika, dan teori graf.
+        </p>
+        <p>
+            Konsep ini digunakan dalam struktur data, jaringan komputer,
+            basis data, dan pengembangan algoritma.
+        </p>
+    </div>
+
+    <div class="technology-card">
+        <h3>C. Aljabar dan Aljabar Linear</h3>
+        <p>
+            Aljabar dan aljabar linear digunakan untuk merepresentasikan
+            hubungan antarvariabel, mengolah informasi, serta melakukan
+            perhitungan menggunakan matriks dan vektor.
+        </p>
+        <div class="formula">
+            \[
+            A =
+            \begin{bmatrix}
+            2 & 3\\
+            4 & 5
+            \end{bmatrix}
+            \]
+        </div>
+        <p>
+            Matriks dapat digunakan sebagai salah satu bentuk
+            representasi data dalam proses komputasi.
+        </p>
+    </div>
+
+    <div class="technology-card">
+        <h3>D. Statistika dan Probabilitas</h3>
+        <p>
+            Statistika digunakan untuk mengumpulkan, menyajikan,
+            mengolah, dan menganalisis data. Probabilitas digunakan
+            untuk mempelajari kemungkinan terjadinya suatu peristiwa.
+        </p>
+        <p>
+            Kedua konsep ini berperan dalam analisis data dan
+            pengembangan kecerdasan buatan.
+        </p>
+    </div>
+
+    <div class="technology-card">
+        <h3>E. Geometri dan Kalkulus</h3>
+        <p>
+            Geometri berkaitan dengan bentuk, ukuran, posisi, jarak,
+            dan transformasi objek. Kalkulus digunakan untuk memahami
+            perubahan suatu besaran melalui konsep turunan dan integral.
+        </p>
+        <p>
+            Keduanya dapat ditemukan dalam grafis komputer, simulasi,
+            animasi, dan pemodelan teknologi.
+        </p>
+    </div>
+</section>
+
+<!-- 4. PEMROGRAMAN -->
+
+<section class="content-card" id="pemrograman">
+    <h2>4. Matematika dalam Komputasi dan Pemrograman</h2>
+
+    <p>
+        Komputer menjalankan instruksi berdasarkan algoritma.
+        Algoritma merupakan urutan langkah yang disusun secara
+        sistematis untuk menyelesaikan suatu permasalahan.
+    </p>
+
+    <p>
+        Matematika membantu menyusun logika, menentukan operasi
+        perhitungan, serta membangun langkah-langkah penyelesaian
+        masalah dalam program komputer.
+    </p>
+
+    <h3>Contoh penerapan</h3>
+    <ul>
+        <li>Kalkulator digital untuk melakukan operasi hitung.</li>
+        <li>Aplikasi kasir untuk menghitung total pembayaran.</li>
+        <li>Sistem informasi untuk mengolah dan menyimpan data.</li>
+        <li>Program komputer untuk menentukan hasil berdasarkan kondisi tertentu.</li>
+    </ul>
+
+    <div class="example">
+        <strong>Contoh algoritma menghitung luas persegi panjang:</strong>
+        <ol>
+            <li>Masukkan nilai panjang.</li>
+            <li>Masukkan nilai lebar.</li>
+            <li>Kalikan panjang dengan lebar.</li>
+            <li>Tampilkan hasil perhitungan.</li>
+        </ol>
+
+        <div class="formula">
+            \[
+            L = p \times l
+            \]
+            \[
+            L = 8 \times 4 = 32\text{ cm}^2
+            \]
+        </div>
+    </div>
+</section>
+
+<!-- 5. AI -->
+
+<section class="content-card" id="ai">
+    <h2>5. Matematika dalam Kecerdasan Buatan (Artificial Intelligence)</h2>
+
+    <p>
+        Kecerdasan buatan atau Artificial Intelligence (AI) merupakan
+        teknologi yang memungkinkan komputer melakukan tugas tertentu
+        dengan memanfaatkan data dan metode komputasi.
+    </p>
+
+    <p>
+        Matematika, statistika, probabilitas, aljabar linear, dan
+        kalkulus menjadi bagian penting dalam pengembangan teknologi AI.
+    </p>
+
+    <h3>Peranan matematika dalam AI</h3>
+    <ul>
+        <li><strong>Statistika:</strong> membantu menganalisis data.</li>
+        <li><strong>Probabilitas:</strong> membantu memperkirakan kemungkinan.</li>
+        <li><strong>Aljabar linear:</strong> digunakan dalam operasi matriks dan vektor.</li>
+        <li><strong>Kalkulus:</strong> membantu proses optimasi dalam model pembelajaran mesin.</li>
+    </ul>
+
+    <div class="example">
+        <strong>Contoh dalam kehidupan sehari-hari:</strong>
+        <ul>
+            <li>Aplikasi penerjemah bahasa.</li>
+            <li>Rekomendasi video dan musik.</li>
+            <li>Pengenalan wajah pada perangkat digital.</li>
+            <li>Asisten virtual dan chatbot.</li>
+        </ul>
+    </div>
+
+    <div class="highlight">
+        AI memanfaatkan pola dan informasi dari data untuk menghasilkan
+        prediksi atau keluaran tertentu. Matematika membantu proses
+        pengolahan tersebut dilakukan secara sistematis.
+    </div>
+</section>
+
+<!-- 6. ANALISIS DATA -->
+
+<section class="content-card" id="data">
+    <h2>6. Matematika dalam Pengolahan dan Analisis Data</h2>
+
+    <p>
+        Data merupakan kumpulan informasi yang dapat diolah untuk
+        memperoleh pengetahuan atau membantu proses pengambilan keputusan.
+        Dalam teknologi informasi, data dapat berasal dari internet,
+        media sosial, aplikasi, dan perangkat digital.
+    </p>
+
+    <h3>Peranan statistika</h3>
+    <ul>
+        <li>Mengumpulkan dan mengelompokkan data.</li>
+        <li>Menghitung nilai rata-rata.</li>
+        <li>Menyajikan data dalam bentuk tabel dan grafik.</li>
+        <li>Menemukan pola dan kecenderungan dalam data.</li>
+        <li>Membantu menghasilkan informasi yang berguna.</li>
+    </ul>
+
+    <div class="example">
+        <strong>Contoh menghitung rata-rata:</strong>
+        <p>
+            Sebuah aplikasi mencatat jumlah pengguna selama lima hari:
+            10, 15, 20, 25, dan 30 pengguna.
+        </p>
+
+        <div class="formula">
+            \[
+            \bar{x} = \frac{\sum x}{n}
+            \]
+            \[
+            \bar{x} = \frac{10+15+20+25+30}{5}=20
+            \]
+        </div>
+
+        Jadi, rata-rata jumlah pengguna adalah 20 orang per hari.
+    </div>
+</section>
+
+<!-- 7. KEAMANAN DIGITAL -->
+
+<section class="content-card" id="keamanan">
+    <h2>7. Matematika dalam Keamanan Digital</h2>
+
+    <p>
+        Keamanan digital berkaitan dengan upaya menjaga informasi
+        agar tidak mudah diakses atau diubah oleh pihak yang tidak
+        memiliki izin.
+    </p>
+
+    <p>
+        Salah satu bidang yang menggunakan konsep matematika dalam
+        keamanan informasi adalah kriptografi. Kriptografi berkaitan
+        dengan metode untuk melindungi informasi melalui proses
+        pengamanan data.
+    </p>
+
+    <h3>Konsep matematika yang berkaitan</h3>
+    <ul>
+        <li>Teori bilangan.</li>
+        <li>Aritmetika modular.</li>
+        <li>Aljabar.</li>
+        <li>Algoritma matematika.</li>
+    </ul>
+
+    <div class="example">
+        <strong>Contoh penerapan:</strong>
+        <ul>
+            <li>Perlindungan informasi pribadi.</li>
+            <li>Keamanan komunikasi digital.</li>
+            <li>Perlindungan transaksi digital.</li>
+            <li>Pengamanan informasi dalam layanan internet.</li>
+        </ul>
+    </div>
+
+    <div class="highlight">
+        Matematika membantu membangun dasar perhitungan dan algoritma
+        yang digunakan dalam sistem keamanan informasi.
+    </div>
+</section>
+
+<!-- 8. TELEKOMUNIKASI -->
+
+<section class="content-card" id="telekomunikasi">
+    <h2>8. Matematika dalam Telekomunikasi dan Sinyal Digital</h2>
+
+    <p>
+        Telekomunikasi merupakan proses penyampaian informasi dari
+        satu tempat ke tempat lain melalui media komunikasi.
+        Matematika membantu proses pengolahan dan analisis sinyal
+        yang digunakan dalam komunikasi digital.
+    </p>
+
+    <h3>Konsep matematika yang digunakan</h3>
+    <ul>
+        <li>Aljabar linear.</li>
+        <li>Transformasi Fourier.</li>
+        <li>Statistika.</li>
+        <li>Persamaan matematika untuk pemodelan sinyal.</li>
+    </ul>
+
+    <h3>Contoh penerapan</h3>
+    <ul>
+        <li>Komunikasi melalui jaringan telepon.</li>
+        <li>Pengiriman informasi melalui internet.</li>
+        <li>Pengolahan suara digital.</li>
+        <li>Kompresi dan pengiriman data.</li>
+    </ul>
+
+    <div class="highlight">
+        Matematika membantu sistem komunikasi mengolah sinyal
+        sehingga informasi dapat diproses dan dikirimkan secara digital.
+    </div>
+</section>
+
+<!-- 9. GRAFIS -->
+
+<section class="content-card" id="grafis">
+    <h2>9. Matematika dalam Grafis Komputer dan Permainan Digital</h2>
+
+    <p>
+        Grafis komputer merupakan teknologi yang digunakan untuk
+        membuat dan menampilkan gambar secara digital. Matematika
+        berperan dalam menentukan bentuk, ukuran, posisi, dan
+        perubahan objek pada layar.
+    </p>
+
+    <h3>Konsep matematika yang digunakan</h3>
+    <ul>
+        <li>Geometri.</li>
+        <li>Sistem koordinat.</li>
+        <li>Transformasi geometri.</li>
+        <li>Vektor dan matriks.</li>
+        <li>Aljabar.</li>
+    </ul>
+
+    <div class="example">
+        <strong>Contoh penerapan:</strong>
+        <ul>
+            <li>Pembuatan animasi.</li>
+            <li>Desain gambar digital.</li>
+            <li>Pembuatan karakter permainan.</li>
+            <li>Pengaturan posisi dan gerakan objek dalam game.</li>
+            <li>Pembuatan simulasi tiga dimensi.</li>
+        </ul>
+    </div>
+
+    <h3>Contoh menghitung jarak dua titik</h3>
+
+    <div class="formula">
+        \[
+        d = \sqrt{(x_2-x_1)^2+(y_2-y_1)^2}
+        \]
+    </div>
+
+    <div class="example">
+        Misalnya terdapat titik A(1, 2) dan B(4, 6).
+
+        <div class="formula">
+            \[
+            d = \sqrt{(4-1)^2+(6-2)^2}
+            \]
+            \[
+            d = \sqrt{9+16} = \sqrt{25}=5
+            \]
+        </div>
+
+        Jadi, jarak antara kedua titik adalah 5 satuan.
+    </div>
+</section>
+
+<!-- 10. NAVIGASI -->
+
+<section class="content-card" id="navigasi">
+    <h2>10. Matematika dalam Navigasi dan Teknologi Lokasi</h2>
+
+    <p>
+        Teknologi navigasi membantu pengguna mengetahui posisi,
+        menentukan arah, dan menemukan lokasi tujuan.
+        Sistem ini menggunakan konsep matematika untuk mengolah
+        informasi posisi dan jarak.
+    </p>
+
+    <h3>Konsep matematika yang digunakan</h3>
+    <ul>
+        <li>Sistem koordinat.</li>
+        <li>Geometri.</li>
+        <li>Perhitungan jarak.</li>
+        <li>Teori graf untuk merepresentasikan hubungan antar lokasi.</li>
+    </ul>
+
+    <div class="example">
+        <strong>Contoh penerapan:</strong>
+        <ul>
+            <li>Aplikasi peta digital.</li>
+            <li>Sistem penunjuk arah.</li>
+            <li>Teknologi pencarian lokasi.</li>
+            <li>Perencanaan rute perjalanan.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- 11. SIMULASI -->
+
+<section class="content-card" id="simulasi">
+    <h2>11. Matematika dalam Desain dan Simulasi Teknik</h2>
+
+    <p>
+        Matematika digunakan dalam bidang teknik untuk membuat
+        perhitungan, model, dan simulasi sebelum suatu rancangan
+        diterapkan secara nyata.
+    </p>
+
+    <h3>Konsep matematika yang digunakan</h3>
+    <ul>
+        <li>Kalkulus.</li>
+        <li>Vektor.</li>
+        <li>Persamaan diferensial.</li>
+        <li>Geometri.</li>
+        <li>Aljabar linear.</li>
+    </ul>
+
+    <h3>Contoh penerapan</h3>
+    <ul>
+        <li>Simulasi rancangan bangunan.</li>
+        <li>Perancangan mesin.</li>
+        <li>Simulasi pergerakan kendaraan.</li>
+        <li>Analisis model teknik secara komputerisasi.</li>
+    </ul>
+</section>
+
+<!-- 12. FINTECH -->
+
+<section class="content-card" id="fintech">
+    <h2>12. Matematika dalam Teknologi Finansial (Fintech)</h2>
+
+    <p>
+        Teknologi finansial atau fintech merupakan pemanfaatan
+        teknologi dalam layanan keuangan. Matematika digunakan
+        untuk membantu perhitungan, analisis data, dan pemodelan
+        dalam sistem keuangan digital.
+    </p>
+
+    <h3>Konsep matematika yang digunakan</h3>
+    <ul>
+        <li>Persentase.</li>
+        <li>Statistika.</li>
+        <li>Probabilitas.</li>
+        <li>Aljabar.</li>
+    </ul>
+
+    <div class="example">
+        <strong>Contoh penerapan:</strong>
+        <ul>
+            <li>Aplikasi pencatatan keuangan.</li>
+            <li>Sistem pembayaran digital.</li>
+            <li>Perhitungan biaya layanan.</li>
+            <li>Analisis data transaksi.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- 13. PENDIDIKAN -->
+
+<section class="content-card" id="pendidikan">
+    <h2>13. Integrasi Teknologi dalam Pendidikan Matematika</h2>
+
+    <p>
+        Teknologi juga dapat dimanfaatkan untuk mendukung proses
+        pembelajaran matematika. Penggunaan media dan teknologi
+        dapat membantu penyampaian materi, meningkatkan minat
+        belajar, serta membuat kegiatan pembelajaran lebih interaktif.
+    </p>
+
+    <div class="technology-card">
+        <h3>A. Media Pembelajaran Digital</h3>
+        <p>
+            Materi matematika dapat disampaikan melalui video,
+            presentasi, animasi, dan media pembelajaran interaktif.
+        </p>
+    </div>
+
+    <div class="technology-card">
+        <h3>B. Platform Pembelajaran Online</h3>
+        <p>
+            Platform online memungkinkan siswa dan pendidik
+            mengakses materi serta berkomunikasi tanpa harus
+            selalu berada di ruang kelas yang sama.
+        </p>
+    </div>
+
+    <div class="technology-card">
+        <h3>C. Kuis dan Latihan Digital</h3>
+        <p>
+            Kuis digital dapat digunakan untuk memberikan latihan,
+            mengetahui pemahaman siswa, dan memberikan pengalaman
+            belajar yang lebih menarik.
+        </p>
+    </div>
+
+    <div class="technology-card">
+        <h3>D. Kolaborasi dan Pembelajaran Mandiri</h3>
+        <p>
+            Teknologi memungkinkan siswa berbagi ide, berdiskusi,
+            bekerja sama, serta mempelajari materi secara mandiri
+            di luar lingkungan kelas.
+        </p>
+    </div>
+
+    <div class="highlight">
+        Penggunaan teknologi dalam pendidikan matematika perlu
+        disesuaikan dengan tujuan pembelajaran. Teknologi berperan
+        sebagai sarana pendukung untuk memperkaya pengalaman belajar,
+        bukan menggantikan pemahaman konsep matematika.
+    </div>
+</section>
+
+<!-- 14. MANFAAT -->
+
+<section class="content-card" id="manfaat">
+    <h2>14. Manfaat Matematika bagi Perkembangan Teknologi Informasi</h2>
+
+    <ol>
+        <li>Membantu menyelesaikan permasalahan secara logis dan sistematis.</li>
+        <li>Mendukung pengembangan algoritma dan program komputer.</li>
+        <li>Membantu proses pengolahan dan analisis data.</li>
+        <li>Mendukung pengembangan kecerdasan buatan.</li>
+        <li>Membantu membangun sistem keamanan informasi.</li>
+        <li>Mendukung pembuatan grafis, animasi, dan simulasi.</li>
+        <li>Membantu pengembangan teknologi komunikasi dan navigasi.</li>
+        <li>Meningkatkan kemampuan berpikir kritis dan pemecahan masalah.</li>
+    </ol>
+</section>
+
+<!-- 15. KESIMPULAN -->
+
+<section class="content-card" id="kesimpulan">
+    <h2>15. Kesimpulan</h2>
+
+    <p>
+        Matematika memiliki peranan penting dalam perkembangan
+        teknologi informasi. Berbagai konsep matematika seperti
+        logika, matematika diskrit, aljabar, geometri, statistika,
+        probabilitas, dan kalkulus digunakan dalam berbagai bidang
+        teknologi modern.
+    </p>
+
+    <p>
+        Penerapannya dapat ditemukan dalam pemrograman, kecerdasan
+        buatan, analisis data, keamanan digital, telekomunikasi,
+        grafis komputer, navigasi, simulasi teknik, dan teknologi
+        finansial.
+    </p>
+
+    <p>
+        Selain itu, teknologi juga dapat membantu proses pembelajaran
+        matematika menjadi lebih interaktif, fleksibel, dan menarik.
+        Oleh karena itu, pemahaman matematika menjadi salah satu
+        bekal penting dalam menghadapi perkembangan teknologi
+        di era digital.
+    </p>
+</section>
+
+<!-- 16. CONTOH SOAL -->
+
+<section class="content-card" id="contoh-soal">
+    <h2>16. Contoh Soal dan Pembahasan</h2>
+
+    <div class="example">
+        <h3>Soal 1</h3>
+        <p>
+            Sebuah program menghitung luas persegi panjang dengan
+            panjang 12 cm dan lebar 5 cm. Berapakah luasnya?
+        </p>
+        <strong>Pembahasan:</strong>
+        <div class="formula">
+            \[
+            L = p \times l
+            \]
+            \[
+            L = 12 \times 5 = 60\text{ cm}^2
+            \]
+        </div>
+        Jadi, luas persegi panjang adalah 60 cm².
+    </div>
+
+    <div class="example">
+        <h3>Soal 2</h3>
+        <p>
+            Sebuah aplikasi mencatat jumlah pengguna selama tiga hari,
+            yaitu 20, 30, dan 40 orang. Berapakah rata-ratanya?
+        </p>
+        <strong>Pembahasan:</strong>
+        <div class="formula">
+            \[
+            \bar{x} = \frac{20+30+40}{3}
+            \]
+            \[
+            \bar{x} = \frac{90}{3}=30
+            \]
+        </div>
+        Jadi, rata-rata jumlah pengguna adalah 30 orang.
+    </div>
+
+    <div class="example">
+        <h3>Soal 3</h3>
+        <p>
+            Sebuah objek digital berpindah dari titik A(2, 3)
+            ke titik B(5, 7). Berapakah jarak perpindahannya?
+        </p>
+        <strong>Pembahasan:</strong>
+        <div class="formula">
+            \[
+            d = \sqrt{(5-2)^2+(7-3)^2}
+            \]
+            \[
+            d = \sqrt{9+16}=\sqrt{25}=5
+            \]
+        </div>
+        Jadi, jarak perpindahannya adalah 5 satuan.
+    </div>
+</section>
+
+<!-- 17. KUIS INTERAKTIF 15 SOAL -->
+
+<section class="content-card" id="kuis">
+    <h2>17. Kuis Interaktif – 15 Soal</h2>
+
+    <p>
+        Uji pemahamanmu setelah mempelajari materi Kelompok 5!
+        Pilih salah satu jawaban pada setiap soal. Hasil dan
+        penjelasan akan langsung muncul setelah pilihan diklik.
+    </p>
+
+    <div class="score-box">
+        <h3>🏆 Hasil Kuis Kamu</h3>
+        <div id="nilai">0</div>
+        <p id="status-kuis">Belum ada soal yang dijawab.</p>
+        <p id="progres">0 dari 15 soal dijawab</p>
+    </div>
+
+    <div id="daftar-kuis"></div>
+
+    <div class="score-box">
+        <h3>Hasil Akhir</h3>
+        <p id="hasil-akhir">
+            Selesaikan semua 15 soal untuk melihat hasil akhir.
+        </p>
+        <button class="reset-button" onclick="ulangKuis()">
+            ↻ Ulangi Kuis
+        </button>
+    </div>
+</section>
+
+<!-- 18. REFERENSI -->
+
+<section class="content-card" id="referensi">
+    <h2>18. Sumber Referensi</h2>
+
+    <ol class="source-list">
+        <li>
+            Pusat Pengawasan Sumber Daya dan Layanan Informasi UMA.
+            <em>Peran Matematika dalam Perkembangan Teknologi Modern.</em>
+            <br>
+            <a href="https://puswali.uma.ac.id/peran-matematika-dalam-perkembangan-teknologi-modern/"
+               target="_blank" rel="noopener">
+                Baca artikel
+            </a>
+        </li>
+
+        <li>
+            Syahrul, M. S., dkk. (2026).
+            <em>Peranan Matematika dalam Perkembangan Teknologi di Era Digital.</em>
+            Jurnal Ilmiah Pengabdian Pada Masyarakat, Vol. 04 No. 01,
+            halaman 328–334.
+        </li>
+
+        <li>
+            Fathurrahman, M., dkk. (2024).
+            <em>Integrasi Teknologi dalam Pendidikan Matematika:
+            Wawasan dari Tinjauan Literatur Sistematik.</em>
+            KAMBIK: Journal of Mathematics Education,
+            Volume 2, No. 1, halaman 66–79.
+        </li>
+    </ol>
+</section>
+
+<!-- RUMUS TAMBAHAN DARI ADMIN -->
+
+<section id="rumus-dinamis" class="content-card">
+    <h2>∑ Rumus Tambahan</h2>
+    <div id="daftar-rumus-kelompok"></div>
+</section>
+
+<!-- TOMBOL KEMBALI DASHBOARD PALING AKHIR -->
+
+<a href="../dashboard.html" class="back-dashboard">
+    ← Kembali ke Dashboard
+</a>
+
+</div>
+
+<footer>
+    <p>© 2026 NEXORA MATHVERSE | Kelompok 5</p>
+    <p>Matematika adalah fondasi inovasi teknologi.</p>
+</footer>
+
+<script>
+
+/* DATA KUIS */
+
+const soalKuis = [
+
+{
+    soal: "Apa yang dimaksud dengan algoritma?",
+    pilihan: [
+        "Bahasa pemrograman",
+        "Urutan langkah sistematis untuk menyelesaikan masalah",
+        "Perangkat keras komputer",
+        "Kumpulan gambar digital"
+    ],
+    benar: 1,
+    penjelasan: "Algoritma adalah urutan langkah yang logis dan sistematis untuk menyelesaikan suatu permasalahan."
+},
+
+{
+    soal: "Cabang matematika yang digunakan untuk menganalisis data adalah ...",
+    pilihan: [
+        "Geometri",
+        "Trigonometri",
+        "Statistika",
+        "Aritmetika sosial"
+    ],
+    benar: 2,
+    penjelasan: "Statistika digunakan untuk mengumpulkan, mengolah, menyajikan, dan menganalisis data."
+},
+
+{
+    soal: "Apa kepanjangan dari AI?",
+    pilihan: [
+        "Automatic Internet",
+        "Artificial Intelligence",
+        "Advanced Information",
+        "Application Integration"
+    ],
+    benar: 1,
+    penjelasan: "AI merupakan singkatan dari Artificial Intelligence atau kecerdasan buatan."
+},
+
+{
+    soal: "Konsep matematika yang membantu komputer mengambil keputusan berdasarkan kondisi adalah ...",
+    pilihan: [
+        "Logika matematika",
+        "Geometri ruang",
+        "Pengukuran",
+        "Aritmetika sosial"
+    ],
+    benar: 0,
+    penjelasan: "Logika matematika membantu menyusun pernyataan dan kondisi yang digunakan dalam pengambilan keputusan oleh program."
+},
+
+{
+    soal: "Aljabar linear banyak menggunakan operasi ...",
+    pilihan: [
+        "Warna dan gambar",
+        "Matriks dan vektor",
+        "Suara dan musik",
+        "Huruf dan kalimat"
+    ],
+    benar: 1,
+    penjelasan: "Aljabar linear mempelajari vektor, matriks, dan operasi yang berkaitan dengannya."
+},
+
+{
+    soal: "Salah satu penerapan matematika dalam kecerdasan buatan adalah ...",
+    pilihan: [
+        "Menganalisis pola dari data",
+        "Menghias perangkat komputer",
+        "Mencetak dokumen",
+        "Mengganti warna layar"
+    ],
+    benar: 0,
+    penjelasan: "AI memanfaatkan metode matematika dan statistika untuk mempelajari pola dalam data."
+},
+
+{
+    soal: "Apa fungsi kriptografi dalam teknologi informasi?",
+    pilihan: [
+        "Membuat animasi",
+        "Menghitung luas bangunan",
+        "Melindungi informasi digital",
+        "Mengatur ukuran layar"
+    ],
+    benar: 2,
+    penjelasan: "Kriptografi membantu melindungi informasi melalui metode pengamanan data."
+},
+
+{
+    soal: "Cabang matematika yang berkaitan dengan bentuk, posisi, dan jarak adalah ...",
+    pilihan: [
+        "Geometri",
+        "Statistika",
+        "Probabilitas",
+        "Aritmetika"
+    ],
+    benar: 0,
+    penjelasan: "Geometri mempelajari bentuk, ukuran, posisi, jarak, dan hubungan antarobjek."
+},
+
+{
+    soal: "Teknologi yang menggunakan sistem koordinat untuk membantu menentukan lokasi adalah ...",
+    pilihan: [
+        "Kalkulator",
+        "Aplikasi peta digital",
+        "Aplikasi pengolah kata",
+        "Pemutar musik"
+    ],
+    benar: 1,
+    penjelasan: "Aplikasi peta digital menggunakan informasi koordinat untuk menunjukkan posisi dan lokasi."
+},
+
+{
+    soal: "Rumus luas persegi panjang adalah ...",
+    pilihan: [
+        "L = s × s",
+        "L = p + l",
+        "L = p × l",
+        "L = 2 × p"
+    ],
+    benar: 2,
+    penjelasan: "Luas persegi panjang diperoleh dengan mengalikan panjang dan lebar."
+},
+
+{
+    soal: "Jika data 10, 20, dan 30 dihitung rata-ratanya, hasilnya adalah ...",
+    pilihan: [
+        "10",
+        "15",
+        "20",
+        "30"
+    ],
+    benar: 2,
+    penjelasan: "Rata-rata = (10 + 20 + 30) / 3 = 60 / 3 = 20."
+},
+
+{
+    soal: "Matematika yang digunakan untuk membantu pengolahan sinyal digital antara lain ...",
+    pilihan: [
+        "Transformasi Fourier",
+        "Bilangan Romawi",
+        "Aritmetika sosial",
+        "Pengukuran panjang"
+    ],
+    benar: 0,
+    penjelasan: "Transformasi Fourier digunakan dalam analisis dan pengolahan sinyal."
+},
+
+{
+    soal: "Dalam grafis komputer, matriks dan vektor dapat digunakan untuk ...",
+    pilihan: [
+        "Mengatur transformasi objek",
+        "Menyimpan makanan",
+        "Mengisi baterai",
+        "Mencetak kertas"
+    ],
+    benar: 0,
+    penjelasan: "Matriks dan vektor membantu mengatur posisi, rotasi, skala, dan transformasi objek digital."
+},
+
+{
+    soal: "Salah satu manfaat teknologi dalam pembelajaran matematika adalah ...",
+    pilihan: [
+        "Menghilangkan pemahaman konsep",
+        "Membatasi sumber belajar",
+        "Membantu pembelajaran lebih interaktif",
+        "Menghapus seluruh kegiatan latihan"
+    ],
+    benar: 2,
+    penjelasan: "Teknologi dapat menghadirkan video, animasi, kuis, dan media interaktif yang mendukung proses pembelajaran."
+},
+
+{
+    soal: "Mengapa matematika penting dalam perkembangan teknologi informasi?",
+    pilihan: [
+        "Karena hanya digunakan untuk menghitung",
+        "Karena menjadi dasar logika, algoritma, dan pengolahan data",
+        "Karena menggantikan seluruh perangkat komputer",
+        "Karena tidak berhubungan dengan teknologi"
+    ],
+    benar: 1,
+    penjelasan: "Matematika menjadi fondasi berbagai proses teknologi, mulai dari pemrograman, analisis data, AI, hingga keamanan digital."
+}
+
+];
+
+
+/* MENAMPILKAN KUIS */
+
+let jawabanPengguna = {};
+
+function tampilkanKuis() {
+
+    const tempat = document.getElementById("daftar-kuis");
+
+    tempat.innerHTML = "";
+
+    soalKuis.forEach((soal, index) => {
+
+        const nomor = index + 1;
+
+        const kartu = document.createElement("div");
+
+        kartu.className = "quiz-question";
+
+        kartu.id = "soal-" + index;
+
+        const judul = document.createElement("h3");
+        judul.textContent = "Soal " + nomor;
+
+        const pertanyaan = document.createElement("p");
+        pertanyaan.textContent = soal.soal;
+
+        const pilihan = document.createElement("div");
+        pilihan.className = "quiz-options";
+
+        soal.pilihan.forEach((teks, i) => {
+
+            const tombol = document.createElement("button");
+
+            tombol.className = "option-button";
+
+            tombol.textContent =
+                String.fromCharCode(65 + i) + ". " + teks;
+
+            tombol.type = "button";
+
+            tombol.onclick = function() {
+                pilihJawaban(index, i);
+            };
+
+            pilihan.appendChild(tombol);
+
+        });
+
+        const feedback = document.createElement("div");
+
+        feedback.className = "feedback";
+
+        feedback.id = "feedback-" + index;
+
+        kartu.appendChild(judul);
+        kartu.appendChild(pertanyaan);
+        kartu.appendChild(pilihan);
+        kartu.appendChild(feedback);
+
+        tempat.appendChild(kartu);
+
+    });
+
+}
+
+
+/* MEMERIKSA JAWABAN */
+
+function pilihJawaban(nomor, pilihan) {
+
+    jawabanPengguna[nomor] = pilihan;
+
+    const soal = soalKuis[nomor];
+
+    const kartu = document.getElementById("soal-" + nomor);
+
+    const tombol =
+        kartu.querySelectorAll(".option-button");
+
+    const feedback =
+        document.getElementById("feedback-" + nomor);
+
+    const benar = pilihan === soal.benar;
+
+    tombol.forEach((btn, index) => {
+
+        btn.disabled = true;
+
+        if (index === soal.benar) {
+            btn.classList.add("correct");
+        }
+
+        if (index === pilihan && !benar) {
+            btn.classList.add("wrong");
+        }
+
+    });
+
+    if (benar) {
+
+        feedback.className = "feedback correct-feedback";
+
+        feedback.innerHTML =
+            "<strong>✓ Jawaban Benar!</strong><br>" +
+            "Jawaban: " +
+            String.fromCharCode(65 + soal.benar) +
+            ". " + soal.pilihan[soal.benar] +
+            "<br><br><strong>Penjelasan:</strong> " +
+            soal.penjelasan;
+
+    } else {
+
+        feedback.className = "feedback wrong-feedback";
+
+        feedback.innerHTML =
+            "<strong>✗ Jawaban Belum Tepat.</strong><br>" +
+            "Jawaban yang benar adalah: " +
+            String.fromCharCode(65 + soal.benar) +
+            ". " + soal.pilihan[soal.benar] +
+            "<br><br><strong>Penjelasan:</strong> " +
+            soal.penjelasan;
+
+    }
+
+    hitungNilai();
+
+}
+
+
+/* MENGHITUNG NILAI */
+
+function hitungNilai() {
+
+    const total = soalKuis.length;
+
+    const dijawab = Object.keys(jawabanPengguna).length;
+
+    let benar = 0;
+
+    for (let nomor in jawabanPengguna) {
+
+        if (
+            jawabanPengguna[nomor] === soalKuis[nomor].benar
+        ) {
+            benar++;
+        }
+
+    }
+
+    const nilai = Math.round((benar / total) * 100);
+
+    document.getElementById("nilai").textContent =
+        nilai;
+
+    document.getElementById("status-kuis").textContent =
+        benar + " jawaban benar dari " + dijawab + " soal yang dijawab.";
+
+    document.getElementById("progres").textContent =
+        dijawab + " dari " + total + " soal dijawab";
+
+    if (dijawab === total) {
+
+        document.getElementById("hasil-akhir").innerHTML =
+            "<strong>Kuis Selesai!</strong><br>" +
+            "Jawaban benar: " + benar + " dari " + total +
+            "<br>Jawaban salah: " + (total - benar) +
+            "<br>Nilai akhir: " + nilai +
+            "<br><br>" +
+            (nilai >= 80
+                ? "Hebat! Pemahamanmu sangat baik. ☁️🩵"
+                : nilai >= 60
+                    ? "Bagus! Terus tingkatkan pemahamanmu."
+                    : "Tetap semangat! Pelajari kembali materinya dan coba lagi.");
+    }
+
+}
+
+
+/* MENGULANGI KUIS */
+
+function ulangKuis() {
+
+    jawabanPengguna = {};
+
+    document.getElementById("nilai").textContent = "0";
+
+    document.getElementById("status-kuis").textContent =
+        "Belum ada soal yang dijawab.";
+
+    document.getElementById("progres").textContent =
+        "0 dari 15 soal dijawab";
+
+    document.getElementById("hasil-akhir").textContent =
+        "Selesaikan semua 15 soal untuk melihat hasil akhir.";
+
+    tampilkanKuis();
+
+}
+
+
+/* MEMULAI KUIS */
+
+tampilkanKuis();
+
+</script>
+
+<!-- MENGHUBUNGKAN RUMUS TAMBAHAN DARI ADMIN -->
+
+<script src="../../assets/js/rumus.js"></script>
+
+</body>
+</html>
